@@ -75,6 +75,12 @@ textarea{width:100%;min-height:80px;resize:vertical}
 .feel button{font-size:30px;padding:8px 16px;border-radius:14px}
 .feel button span{display:block;font-size:14px}
 .feel button.sel{background:var(--teal-soft);border-color:var(--teal)}
+.intro h3{font-size:21px;margin:0 0 8px}
+.intro ol,.howto ol{margin:8px 0;padding-inline-start:24px}
+.intro .ar{color:var(--muted);font-size:16px;margin:10px 0 0}
+.howto{background:var(--sand);border-radius:var(--r);padding:14px 18px;margin-bottom:16px;line-height:1.6}
+.howto>b{color:var(--sand-dark)}
+.howto .ar{color:var(--muted);font-size:16px}
 footer{text-align:center;color:var(--muted);font-size:14px;padding:16px;border-top:1px solid var(--line);background:var(--card)}
 @media(max-width:600px){.steptext{font-size:22px}.bigtime{font-size:48px}h2{font-size:23px}}
 </style>
@@ -92,6 +98,27 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:16px;border-t
 <div class="screen on" id="sWelcome">
   <h2>ברוכים הבאים למעבדה!</h2>
   <p class="lead">היום תבצעו ניסוי מדעי בעברית: הר געש בכוס.</p>
+  <div class="card intro">
+    <h3>🌋 על מה הניסוי?</h3>
+    <p style="margin:0">היום נבדוק מה קורה כשמערבבים שני חומרים שיש בכל מטבח: <b>חומץ</b> ו<b>סודה לשתייה</b>. אתם המדענים:</p>
+    <ol>
+      <li><b>משערים</b> – מה לדעתכם יקרה?</li>
+      <li><b>מבצעים וצופים</b> – מה רואים בכוס?</li>
+      <li><b>מסיקים מסקנה</b> – האם צדקתם, ולמה?</li>
+    </ol>
+    <p style="margin:0">🧪 בסוף כותבים דוח מעבדה קצר.</p>
+    <p class="ar">اليوم نكتشف ماذا يحدث عندما نخلط الخلّ مع الصودا: نفترض، نشاهد، ونستنتج، ثمّ نكتب تقرير مختبر قصيرًا.</p>
+  </div>
+  <div class="howto">
+    <b>📌 מה עליכם לעשות?</b>
+    <ol>
+      <li>כתבו את השם שלכם.</li>
+      <li>בחרו את הדף שקיבלתם מהמורה: <b>דף א׳</b> (לבן) או <b>דף ב׳</b> (ירוק).</li>
+      <li>בצעו את הניסוי לפי ההוראות בדף. השעון מתחיל לרוץ מיד.</li>
+      <li>ענו על השאלות ולחצו <b>"הגשה"</b>.</li>
+    </ol>
+    <p class="ar" style="margin:0">اكتبوا اسمكم، اختاروا الورقة التي حصلتم عليها، نفّذوا التجربة حسب التعليمات، ثمّ اضغطوا "הגשה".</p>
+  </div>
   <div class="card">
     <label class="qlabel" for="uname" style="margin-top:0">מה השם שלך?</label>
     <input type="text" id="uname" placeholder="השם שלי">
@@ -106,6 +133,7 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:16px;border-t
 
 <!-- GROUP A: REGULAR -->
 <div class="screen" id="sA">
+  <div class="howto"><b>📌 מה עליכם לעשות?</b> קראו את הוראות הניסוי, ענו על שלוש השאלות (א, ב, ג) ולחצו "הגשה" לפני שהזמן נגמר. ⏱️ השעון למעלה מראה כמה זמן נשאר.</div>
   <div class="card">
     <b>ניסוי: תגובה בין חומצה לבסיס</b>
     <p class="dense">יש לנסח השערה בטרם ביצוע הניסוי בנוגע לתוצאות הצפויות מהוספת נתרן ביקרבונט לתמיסה חומצית. יש למזוג לכלי כ־50 מ״ל חומץ ולהוסיף מספר טיפות של צבע מאכל. לאחר מכן יש להוסיף בזהירות כף של סודה לשתייה ולתעד את התגובה המתרחשת, תוך התייחסות לשינויים הנצפים במערכת. בתום הניסוי יש להסיק מסקנה בהתבסס על התצפית ולבחון את תקפות ההשערה.</p>
@@ -124,6 +152,8 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:16px;border-t
 
 <!-- GROUP B: ADAPTED STEPS -->
 <div class="screen" id="sB">
+  <div class="howto"><b>📌 מה עליכם לעשות?</b> עברו על 6 השלבים אחד אחרי השני. בכל שלב: לחצו 🔊 כדי לשמוע, קראו את המילים החדשות, ואם יש שאלה – בחרו תשובה. לחצו "הבא ←" כדי להתקדם. בסוף תכתבו דוח מעבדה קצר.
+    <p class="ar" style="margin:6px 0 0">مرّوا على الخطوات الستّ واحدة تلو الأخرى. اضغطوا 🔊 للاستماع، اختاروا الإجابة، ثمّ اضغطوا "הבא" للتقدّم.</p></div>
   <div class="dots" id="dots"></div>
   <div class="card stepcard" id="stepBox"></div>
   <div class="nav">
@@ -153,6 +183,13 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:16px;border-t
 
 <!-- RESULT -->
 <div class="screen" id="sResult">
+  <div class="howto"><b>📌 כמעט סיימתם!</b>
+    <ol>
+      <li>בחרו איך הרגשתם במהלך הניסוי.</li>
+      <li>לחצו "הצצה לדף של הקבוצה השנייה" וגלו מה קיבלו האחרים.</li>
+      <li>לחצו "משתתף/ת הבא/ה" כדי להעביר את המכשיר הלאה.</li>
+    </ol>
+  </div>
   <div class="card result">
     <p style="margin:0;color:var(--muted)" id="resName"></p>
     <p style="margin:4px 0 0">הזמן שלך:</p>
