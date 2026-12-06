@@ -239,7 +239,7 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:16px;border-t
   <button class="icon navbtn hidden" id="backBtn" onclick="goBack()" aria-label="חזרה לאחור">→ <span class="t">חזרה</span></button>
   <button class="icon navbtn hidden" id="homeBtn" onclick="goHome()" aria-label="לדף הראשי">🏠 <span class="t">דף ראשי</span></button>
   <span class="sync hidden" id="syncTag"></span>
-  <div class="locks" id="locks" aria-label="מנעולים"><span class="lk">🔒</span><span class="lk">🔒</span><span class="lk">🔒</span></div>
+  <div class="locks" id="locks" aria-label="מנעולים" style="visibility:hidden"><span class="lk">🔒</span><span class="lk">🔒</span><span class="lk">🔒</span></div>
   <div class="clock" id="clock">00:00</div>
   <button class="icon" id="mute" aria-label="צליל">🔊</button>
 </div></header>
@@ -634,7 +634,7 @@ function spawn(cls,txt,n){var w=$('vessel');for(var i=0;i<n;i++){(function(i){se
 function applyFx(fx){var liq=$('liq'),w=$('vessel');
  if(fx.h)liq.style.height=fx.h+'%';if(fx.c)liq.style.background=fx.c;
  if(fx.dots)$('dots').classList.add('on');
- if(fx.swirl){$('dots').classList.add('on');setTimeout(function(){$('dots').classList.add('swirl')},50);sfx.bubbles()}
+ if(fx.swirl){$('dots').classList.add('on');setTimeout(function(){$('dots').classList.add('swirl')},50);setTimeout(function(){liq.style.background='conic-gradient(from 0deg,#e63946,#ffb703,#2a9d8f,#4361ee,#c05fd6,#e63946)'},700);sfx.bubbles();spawn('spark','🌈',6)}
  if(fx.egg==='sink')$('egg').classList.add('on');
  if(fx.egg==='float'){$('egg').classList.add('on');setTimeout(function(){$('egg').classList.add('float')},300);sfx.bubbles()}
  if(fx.erupt){w.classList.add('erupt');if(fx.foamColor)w.querySelector('.foam').style.backgroundColor=fx.foamColor;sfx.bubbles();spawn('bub','',16)}
