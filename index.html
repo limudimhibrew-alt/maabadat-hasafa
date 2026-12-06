@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>מעבדת השפה – מדע בעברית בלי מחסומים</title>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700&family=Noto+Sans+Arabic:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f8f7;--card:#fff;--ink:#1f2d2b;--muted:#5d6f6c;--line:#e1e8e6;--teal:#1d8a74;--teal-soft:#e3f3ee;--teal-dark:#0f5a4b;--sand:#fbf3e4;--sand-dark:#8a5a12;--rose:#fbeaea;--rose-dark:#9a2f2f;--violet:#efedfb;--violet-dark:#43399a;--r:16px}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:'Heebo',sans-serif;background:var(--bg);color:var(--ink);direction:rtl;text-align:right;line-height:1.7;font-size:18px;min-height:100vh;display:flex;flex-direction:column}
+.ar{font-family:'Noto Sans Arabic',sans-serif}
+header{background:var(--card);border-bottom:1px solid var(--line);padding:14px 20px}
+.hd{max-width:860px;margin:0 auto;display:flex;align-items:center;gap:12px}
+.logo{width:44px;height:44px;border-radius:12px;background:var(--teal-soft);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.hd h1{font-size:22px;margin:0;font-weight:700}
+.hd p{margin:0;font-size:14px;color:var(--muted)}
+.clock{margin-right:auto;font-weight:700;font-size:20px;color:var(--muted);display:none}
+.clock.warn{color:var(--rose-dark)}
+main{flex:1;padding:28px 20px 40px}
+.wrap{max-width:860px;margin:0 auto}
+.screen{display:none;animation:in .25s ease}
+.screen.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+h2{font-size:28px;margin:0 0 6px}
+.lead{color:var(--muted);margin:0 0 24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px 24px;margin-bottom:16px}
+.pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.pick button{font-family:inherit;text-align:center;background:var(--card);border:2px solid var(--line);border-radius:var(--r);padding:34px 20px;cursor:pointer;font-size:24px;font-weight:700;color:var(--ink);transition:.15s}
+.pick button:hover{border-color:var(--teal);background:var(--teal-soft)}
+.pick button small{display:block;font-size:15px;font-weight:400;color:var(--muted);margin-top:6px}
+button{font-family:inherit;font-size:18px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:11px 22px;border-radius:12px;cursor:pointer}
+button:hover{border-color:var(--teal)}
+.pri{background:var(--teal);color:#fff;border-color:var(--teal);font-weight:500}
+.pri:hover{background:var(--teal-dark)}
+.big{font-size:20px;padding:14px 34px}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:20px;flex-wrap:wrap}
+input[type=text],textarea,select{font-family:inherit;font-size:18px;border:1px solid var(--line);border-radius:12px;padding:11px 14px;background:#fff;color:var(--ink)}
+input[type=text]{width:100%}
+textarea{width:100%;min-height:80px;resize:vertical}
+.dense{font-size:16px;line-height:1.55;text-align:justify}
+.qlabel{font-weight:500;margin:16px 0 6px;display:block}
+.err{color:var(--rose-dark);font-size:15px;min-height:22px;margin-top:6px}
+.dots{display:flex;gap:6px;justify-content:center;margin-bottom:18px}
+.dots span{width:34px;height:8px;border-radius:8px;background:var(--line)}
+.dots span.on{background:var(--teal)}
+.dots span.done{background:#9fd4c5}
+.stepcard{text-align:center;padding:30px 24px}
+.stepicon{width:110px;height:110px;border-radius:28px;background:var(--bg);display:flex;align-items:center;justify-content:center;margin:0 auto 16px}
+.stepnum{color:var(--teal-dark);font-weight:500;font-size:16px}
+.steptext{font-size:28px;font-weight:500;margin:6px 0 14px;line-height:1.4}
+.listen{display:inline-flex;align-items:center;gap:8px;background:var(--teal-soft);border-color:var(--teal);color:var(--teal-dark)}
+.words{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:16px}
+.wchip{background:var(--violet);color:var(--violet-dark);border-radius:30px;padding:6px 16px;font-size:16px}
+.wchip .ar{font-weight:500;margin-right:6px}
+.choices{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:18px}
+.choices button.sel{background:var(--teal-soft);border-color:var(--teal);color:var(--teal-dark);font-weight:500}
+.fb{min-height:28px;margin-top:12px;font-weight:500}
+.ok{color:var(--teal-dark)}.no{color:var(--rose-dark)}
+.starter{margin-bottom:16px}
+.starter .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.fixed{background:var(--teal-soft);color:var(--teal-dark);padding:9px 14px;border-radius:10px;white-space:nowrap;font-weight:500}
+.starter input{flex:1;min-width:200px;width:auto}
+.bank{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.bank button{font-size:16px;padding:6px 14px;border-radius:30px}
+.science{background:var(--violet);color:var(--violet-dark);border-radius:var(--r);padding:18px 22px}
+.result{text-align:center}
+.bigtime{font-size:64px;font-weight:700;color:var(--teal-dark);line-height:1.1}
+.badge{display:inline-block;padding:6px 18px;border-radius:30px;font-weight:500;margin:10px 0}
+.b-ok{background:var(--teal-soft);color:var(--teal-dark)}
+.b-no{background:var(--rose);color:var(--rose-dark)}
+.report{background:var(--bg);border-radius:12px;padding:16px;white-space:pre-wrap;text-align:right;margin-top:14px}
+.feel{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+.feel button{font-size:30px;padding:8px 16px;border-radius:14px}
+.feel button span{display:block;font-size:14px}
+.feel button.sel{background:var(--teal-soft);border-color:var(--teal)}
+footer{text-align:center;color:var(--muted);font-size:14px;padding:16px;border-top:1px solid var(--line);background:var(--card)}
+@media(max-width:600px){.steptext{font-size:22px}.bigtime{font-size:48px}h2{font-size:23px}}
+</style>
+</head>
+<body>
+<header><div class="hd">
+  <div class="logo"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1d8a74" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6"/><path d="M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/><path d="M7.5 15h9"/></svg></div>
+  <div><h1>מעבדת השפה</h1><p>ניסוי: הר געש במעבדה</p></div>
+  <div class="clock" id="clock">00:00</div>
+</div></header>
+
+<main><div class="wrap">
+
+<!-- WELCOME -->
+<div class="screen on" id="sWelcome">
+  <h2>ברוכים הבאים למעבדה!</h2>
+  <p class="lead">היום תבצעו ניסוי מדעי בעברית: הר געש בכוס.</p>
+  <div class="card">
+    <label class="qlabel" for="uname" style="margin-top:0">מה השם שלך?</label>
+    <input type="text" id="uname" placeholder="השם שלי">
+    <div class="err" id="nameErr"></div>
+  </div>
+  <p style="font-weight:500;margin:22px 0 10px">איזה דף קיבלת?</p>
+  <div class="pick">
+    <button onclick="choose('A')">דף א׳<small>הדף הלבן</small></button>
+    <button onclick="choose('B')">דף ב׳<small>הדף הירוק</small></button>
+  </div>
+</div>
+
+<!-- GROUP A: REGULAR -->
+<div class="screen" id="sA">
+  <div class="card">
+    <b>ניסוי: תגובה בין חומצה לבסיס</b>
+    <p class="dense">יש לנסח השערה בטרם ביצוע הניסוי בנוגע לתוצאות הצפויות מהוספת נתרן ביקרבונט לתמיסה חומצית. יש למזוג לכלי כ־50 מ״ל חומץ ולהוסיף מספר טיפות של צבע מאכל. לאחר מכן יש להוסיף בזהירות כף של סודה לשתייה ולתעד את התגובה המתרחשת, תוך התייחסות לשינויים הנצפים במערכת. בתום הניסוי יש להסיק מסקנה בהתבסס על התצפית ולבחון את תקפות ההשערה.</p>
+  </div>
+  <div class="card">
+    <label class="qlabel" style="margin-top:0">א. נסחו השערה:</label>
+    <textarea id="a1"></textarea>
+    <label class="qlabel">ב. תעדו את התצפית:</label>
+    <textarea id="a2"></textarea>
+    <label class="qlabel">ג. הסיקו מסקנה ובחנו את תקפות ההשערה:</label>
+    <textarea id="a3"></textarea>
+    <div class="err" id="aErr"></div>
+  </div>
+  <div class="nav"><span></span><button class="pri big" onclick="finishA()">הגשה</button></div>
+</div>
+
+<!-- GROUP B: ADAPTED STEPS -->
+<div class="screen" id="sB">
+  <div class="dots" id="dots"></div>
+  <div class="card stepcard" id="stepBox"></div>
+  <div class="nav">
+    <button id="prevBtn" onclick="prevStep()">→ הקודם</button>
+    <button class="pri big" id="nextBtn" onclick="nextStep()">הבא ←</button>
+  </div>
+</div>
+
+<!-- GROUP B: REPORT -->
+<div class="screen" id="sReport">
+  <h2>דוח המעבדה שלי</h2>
+  <p class="lead">השלימו את המשפטים. לחיצה על מילה מוסיפה אותה למשפט שבו נמצא הסמן.</p>
+  <div class="card">
+    <div class="starter"><div class="row"><span class="fixed">שיערתי ש…</span><input type="text" id="r1"></div></div>
+    <div class="starter"><div class="row"><span class="fixed">ראיתי ש…</span><input type="text" id="r2"></div></div>
+    <div class="starter"><div class="row"><span class="fixed">ההשערה שלי</span><select id="r3"><option>נכונה</option><option>לא נכונה</option></select><span class="fixed">כי…</span><input type="text" id="r4"></div></div>
+    <div class="starter"><div class="row"><span class="fixed">המסקנה שלי היא ש…</span><input type="text" id="r5"></div></div>
+    <div class="bank" id="bank"></div>
+    <div class="err" id="rErr"></div>
+  </div>
+  <div class="science">
+    <b>מה קרה בכוס?</b><br>
+    חומץ הוא <b>חומצה</b> (<span class="ar">حمض</span>), וסודה לשתייה היא <b>בסיס</b> (<span class="ar">قاعدة</span>). כשהם נפגשים מתרחשת <b>תגובה כימית</b>, ונוצר <b>גז פחמן דו־חמצני</b> (<span class="ar">ثاني أكسيد الكربون</span>). הגז יוצר את הבועות ואת הקצף.
+  </div>
+  <div class="nav"><button onclick="showStep(5)">→ חזרה לשלבים</button><button class="pri big" onclick="finishB()">הגשה</button></div>
+</div>
+
+<!-- RESULT -->
+<div class="screen" id="sResult">
+  <div class="card result">
+    <p style="margin:0;color:var(--muted)" id="resName"></p>
+    <p style="margin:4px 0 0">הזמן שלך:</p>
+    <div class="bigtime" id="resTime"></div>
+    <div id="resBadge"></div>
+    <div class="report" id="resReport"></div>
+  </div>
+  <div class="card result">
+    <b>איך הרגשת במהלך הניסוי?</b>
+    <div class="feel" id="feel">
+      <button>😣<span>תסכול</span></button><button>😕<span>בלבול</span></button><button>😬<span>לחץ</span></button><button>🙂<span>ביטחון</span></button><button>🤩<span>הצלחה</span></button>
+    </div>
+  </div>
+  <div class="nav" style="justify-content:center">
+    <button onclick="peek()">הצצה לדף של הקבוצה השנייה</button>
+    <button class="pri big" onclick="restart()">משתתף/ת הבא/ה</button>
+  </div>
+  <div class="card" id="peekBox" style="display:none;margin-top:16px"></div>
+</div>
+
+</div></main>
+
+<footer>פיתוח והנגשה מתוקשבים: מייס עודה · תיכון אלכרמה, חיפה · © כל הזכויות שמורות</footer>
+
+<script>
+var group='',t0=0,tick=null,LIMIT=240,step=0,hyp='',obsOk=false;
+function $(id){return document.getElementById(id)}
+function show(id){document.querySelectorAll('.screen').forEach(function(s){s.classList.toggle('on',s.id===id)});window.scrollTo(0,0)}
+function say(t){try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang='he-IL';u.rate=0.85;speechSynthesis.speak(u)}catch(e){}}
+function fmt(s){var m=Math.floor(s/60),x=s%60;return (m<10?'0':'')+m+':'+(x<10?'0':'')+x}
+function startClock(){t0=Date.now();var c=$('clock');c.style.display='block';c.classList.remove('warn');clearInterval(tick);
+  tick=setInterval(function(){var s=Math.floor((Date.now()-t0)/1000);
+    if(group==='A'){var left=Math.max(0,LIMIT-s);c.textContent=fmt(left);c.classList.toggle('warn',left<=60);if(left===0){clearInterval(tick);finishA(true)}}
+    else c.textContent=fmt(s)},500);
+  $('clock').textContent=group==='A'?fmt(LIMIT):'00:00'}
+function elapsed(){return Math.floor((Date.now()-t0)/1000)}
+
+function choose(g){if(!$('uname').value.trim()){$('nameErr').textContent='כתבו את השם שלכם לפני שמתחילים.';$('uname').focus();return}
+  group=g;if(g==='A'){show('sA')}else{step=0;buildDots();showStep(0);show('sB')}startClock()}
+$('uname').addEventListener('input',function(){$('nameErr').textContent=''});
+
+/* ---------- Group A ---------- */
+var aTimeUp=false;
+function finishA(timeUp){
+  if(!timeUp){var miss=['a1','a2','a3'].filter(function(i){return !$(i).value.trim()});
+    if(miss.length){$('aErr').textContent='ענו על כל השאלות לפני ההגשה.';$(miss[0]).focus();return}}
+  aTimeUp=!!timeUp;clearInterval(tick);
+  var answered=['a1','a2','a3'].filter(function(i){return $(i).value.trim()}).length;
+  result(timeUp?LIMIT:elapsed(),answered===3&&!timeUp,
+    'א. השערה: '+($('a1').value.trim()||'—')+'\nב. תצפית: '+($('a2').value.trim()||'—')+'\nג. מסקנה: '+($('a3').value.trim()||'—'),timeUp)}
+['a1','a2','a3'].forEach(function(i){$(i).addEventListener('input',function(){$('aErr').textContent=''})});
+
+/* ---------- Group B ---------- */
+var IC={
+ bulb:'<svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="#43399a" stroke-width="1.6" stroke-linecap="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>',
+ cup:'<svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="#1d8a74" stroke-width="1.6" stroke-linecap="round"><path d="M6 4h12l-1.5 16h-9z"/><path d="M7 11h10" stroke-dasharray="2 2"/></svg>',
+ drop:'<svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"><path d="M12 3c3 4 5 7 5 10a5 5 0 0 1-10 0c0-3 2-6 5-10z"/></svg>',
+ spoon:'<svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="#8a5a12" stroke-width="1.6" stroke-linecap="round"><ellipse cx="8" cy="7" rx="4.5" ry="3" transform="rotate(-35 8 7)"/><path d="M11 10l9 10"/></svg>',
+ eye:'<svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="#1f2d2b" stroke-width="1.6" stroke-linecap="round"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>',
+ pen:'<svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="#1d8a74" stroke-width="1.6" stroke-linecap="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>'};
+var STEPS=[
+ {ic:'bulb',t:'אני משער/ת: מה יקרה כשנערבב סודה וחומץ?',say:'אני משער. מה יקרה כשנערבב סודה וחומץ?',w:[['הַשְׁעָרָה','فرضيّة']],ch:'hyp'},
+ {ic:'cup',t:'מוזגים חומץ לכוס – עד הקו.',say:'מוזגים חומץ לכוס, עד הקו.',w:[['לִמְזֹג','يسكب'],['חֹמֶץ','خلّ'],['כּוֹס','كأس']]},
+ {ic:'drop',t:'מוסיפים 3 טיפות צבע.',say:'מוסיפים שלוש טיפות צבע.',w:[['לְהוֹסִיף','يضيف'],['טִפָּה','قطرة'],['צֶבַע','لون']]},
+ {ic:'spoon',t:'מוסיפים כף סודה לשתייה.',say:'מוסיפים כף סודה לשתייה.',w:[['כַּף','ملعقة'],['סוֹדָה לִשְׁתִיָּה','بيكربونات الصوديوم']]},
+ {ic:'eye',t:'מסתכלים: מה קורה בכוס?',say:'מסתכלים. מה קורה בכוס?',w:[['תַּצְפִּית','مشاهدة'],['בּוּעוֹת','فقاعات'],['קֶצֶף','رغوة']],ch:'obs'},
+ {ic:'pen',t:'כותבים מסקנה בדוח המעבדה.',say:'כותבים מסקנה בדוח המעבדה.',w:[['מַסְקָנָה','استنتاج']]}];
+function buildDots(){$('dots').innerHTML=STEPS.map(function(_,i){return '<span></span>'}).join('')+'<span></span>'}
+function paintDots(cur){$('dots').querySelectorAll('span').forEach(function(d,i){d.className=i<cur?'done':(i===cur?'on':'')})}
+function showStep(i){step=i;show('sB');paintDots(i);var s=STEPS[i];
+  var h='<div class="stepicon">'+IC[s.ic]+'</div><div class="stepnum">שלב '+(i+1)+' מתוך '+STEPS.length+'</div><div class="steptext">'+s.t+'</div>'+
+   '<button class="listen" onclick="say(STEPS['+i+'].say)">🔊 הקשבה</button>'+
+   '<div class="words">'+s.w.map(function(w){return '<span class="wchip">'+w[0]+' = <span class="ar">'+w[1]+'</span></span>'}).join('')+'</div>';
+  if(s.ch==='hyp')h+='<div class="choices" id="ch">'+['בועות וקצף','לא יקרה כלום','הצבע ייעלם'].map(function(o){return '<button class="'+(hyp===o?'sel':'')+'" onclick="pickHyp(this,\''+o+'\')">'+o+'</button>'}).join('')+'</div>';
+  if(s.ch==='obs')h+='<div class="choices" id="ch"><button onclick="pickObs(this,1)">יש בועות וקצף</button><button onclick="pickObs(this,0)">אין שינוי</button><button onclick="pickObs(this,0)">הנוזל קפא</button></div>';
+  h+='<div class="fb" id="sfb"></div>';
+  $('stepBox').innerHTML=h;$('prevBtn').style.visibility=i===0?'hidden':'visible';
+  $('nextBtn').textContent=i===STEPS.length-1?'לדוח המעבדה ←':'הבא ←'}
+function pickHyp(b,o){hyp=o;document.querySelectorAll('#ch button').forEach(function(x){x.classList.remove('sel')});b.classList.add('sel');$('sfb').className='fb ok';$('sfb').textContent='ההשערה נשמרה. עכשיו בודקים אותה!'}
+function pickObs(b,ok){document.querySelectorAll('#ch button').forEach(function(x){x.classList.remove('sel')});b.classList.add('sel');
+  obsOk=!!ok;var f=$('sfb');if(ok){f.className='fb ok';f.textContent='נכון! נוצרו בועות של גז.'}else{f.className='fb no';f.textContent='הסתכלו שוב על הכוס.'}}
+function nextStep(){var s=STEPS[step],f=$('sfb');
+  if(s.ch==='hyp'&&!hyp){f.className='fb no';f.textContent='בחרו השערה לפני שממשיכים.';return}
+  if(s.ch==='obs'&&!obsOk){f.className='fb no';f.textContent='בחרו מה ראיתם בכוס.';return}
+  if(step<STEPS.length-1)showStep(step+1);else{if(!$('r1').value)$('r1').value=hyp;if(!$('r2').value)$('r2').value='נוצרו בועות וקצף';paintDots(STEPS.length);show('sReport')}}
+function prevStep(){if(step>0)showStep(step-1)}
+
+var lastF=null;['r1','r2','r4','r5'].forEach(function(id){$(id).addEventListener('focus',function(){lastF=this});$(id).addEventListener('input',function(){$('rErr').textContent=''})});
+$('bank').innerHTML=['בועות','גז','קצף','חומצה','בסיס','תגובה כימית','נוצר','נוצרו','פחמן דו־חמצני','כשמערבבים'].map(function(w){return '<button>'+w+'</button>'}).join('');
+$('bank').querySelectorAll('button').forEach(function(b){b.onclick=function(){var f=lastF||$('r5');f.value=(f.value+' '+b.textContent).trim();f.focus();$('rErr').textContent=''}});
+function finishB(){var miss=['r1','r2','r4','r5'].filter(function(i){return !$(i).value.trim()});
+  if(miss.length){$('rErr').textContent='השלימו את כל המשפטים לפני ההגשה.';$(miss[0]).focus();return}
+  clearInterval(tick);
+  result(elapsed(),true,'שיערתי ש'+$('r1').value.trim()+'.\nראיתי ש'+$('r2').value.trim()+'.\nההשערה שלי '+$('r3').value+', כי '+$('r4').value.trim()+'.\nהמסקנה שלי היא ש'+$('r5').value.trim()+'.',false)}
+
+/* ---------- Result ---------- */
+function result(sec,complete,txt,timeUp){$('clock').style.display='none';
+  $('resName').textContent=$('uname').value.trim()+' · '+(group==='A'?'דף א׳':'דף ב׳');
+  $('resTime').textContent=fmt(sec);
+  $('resBadge').innerHTML=timeUp?'<span class="badge b-no">הזמן נגמר לפני שסיימת</span>':(complete?'<span class="badge b-ok">הדוח הוגש במלואו</span>':'<span class="badge b-no">הדוח לא הושלם</span>');
+  $('resReport').textContent=txt;$('peekBox').style.display='none';
+  document.querySelectorAll('#feel button').forEach(function(b){b.classList.remove('sel');b.onclick=function(){document.querySelectorAll('#feel button').forEach(function(x){x.classList.remove('sel')});b.classList.add('sel')}});
+  show('sResult')}
+function peek(){var p=$('peekBox');
+  if(group==='A'){p.innerHTML='<b>כך נראה דף ב׳:</b><div style="margin-top:12px">'+STEPS.map(function(s,i){return '<div style="display:flex;gap:12px;align-items:center;margin-bottom:10px"><div style="width:52px;height:52px;border-radius:14px;background:var(--bg);display:flex;align-items:center;justify-content:center;flex-shrink:0;transform:scale(.7)">'+IC[s.ic]+'</div><div><b>'+(i+1)+'.</b> '+s.t+'<div style="font-size:15px;color:var(--violet-dark)">'+s.w.map(function(w){return w[0]+' = <span class="ar">'+w[1]+'</span>'}).join(' · ')+'</div></div></div>'}).join('')+'</div><p style="margin:6px 0 0;color:var(--muted)">🔊 הקראה לכל שלב · פתיחי משפטים לדוח · בלי הגבלת זמן</p>'}
+  else{p.innerHTML='<b>כך נראה דף א׳:</b><p class="dense" style="margin-top:10px">יש לנסח השערה בטרם ביצוע הניסוי בנוגע לתוצאות הצפויות מהוספת נתרן ביקרבונט לתמיסה חומצית. יש למזוג לכלי כ־50 מ״ל חומץ ולהוסיף מספר טיפות של צבע מאכל. לאחר מכן יש להוסיף בזהירות כף של סודה לשתייה ולתעד את התגובה המתרחשת, תוך התייחסות לשינויים הנצפים במערכת. בתום הניסוי יש להסיק מסקנה בהתבסס על התצפית ולבחון את תקפות ההשערה.</p><p style="margin:0;color:var(--muted)">⏱ 4 דקות · בלי הקראה · בלי תרגום · בלי פתיחי משפטים</p>'}
+  p.style.display='block';p.scrollIntoView({behavior:'smooth'})}
+function restart(){clearInterval(tick);group='';hyp='';obsOk=false;step=0;
+  ['uname','a1','a2','a3','r1','r2','r4','r5'].forEach(function(i){$(i).value=''});$('r3').selectedIndex=0;
+  ['nameErr','aErr','rErr'].forEach(function(i){$(i).textContent=''});$('clock').style.display='none';show('sWelcome')}
+</script>
+</body>
+</html>
