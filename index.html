@@ -41,6 +41,10 @@ h3{margin:0 0 8px}
 .clock.warn{background:var(--coral);animation:blink 1s infinite}
 @keyframes blink{50%{opacity:.6}}
 .icon{background:rgba(255,255,255,.1);border:0;color:#fff;padding:6px 12px;min-height:40px}
+.navbtn{font-size:16px;font-weight:700;border:2px solid rgba(255,255,255,.35)}
+.navbtn:hover{background:rgba(255,255,255,.2);border-color:#fff}
+.navbtn.confirm{background:var(--coral);border-color:var(--coral)}
+@media(max-width:560px){.navbtn .t{display:none}}
 
 main{flex:1;padding:24px 16px 40px}
 .wrap{max-width:920px;margin:0 auto}
@@ -194,6 +198,8 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:16px;border-t
 <body>
 <header class="top"><div class="hd">
   <div class="brand"><div class="seal">חוכמה<br>תבונה<br>ודעת</div><div><b>מעבדת השפה</b><small>חדר בריחה מדעי · מדע בעברית בלי מחסומים</small></div></div>
+  <button class="icon navbtn hidden" id="backBtn" onclick="goBack()" aria-label="חזרה לאחור">→ <span class="t">חזרה</span></button>
+  <button class="icon navbtn hidden" id="homeBtn" onclick="goHome()" aria-label="לדף הראשי">🏠 <span class="t">דף ראשי</span></button>
   <div class="locks" id="locks" aria-label="מנעולים"><span class="lk" title="מנעול 1">🔒</span><span class="lk" title="מנעול 2">🔒</span><span class="lk" title="מנעול 3">🔒</span></div>
   <div class="clock" id="clock">00:00</div>
   <button class="icon" id="mute" aria-label="צליל">🔊</button>
@@ -293,7 +299,16 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:16px;border-t
 /* ---------- helpers ---------- */
 var $=function(id){return document.getElementById(id)};
 var S={};var tick=null;var LIMIT=300;var KEY='maabada_scores_v2';
-function show(id){document.querySelectorAll('.screen').forEach(function(s){s.classList.toggle('on',s.id===id)});window.scrollTo(0,0)}
+var cur='sWelcome',boardFrom='sWelcome';
+function show(id){cur=id;document.querySelectorAll('.screen').forEach(function(s){s.classList.toggle('on',s.id===id)});window.scrollTo(0,0);
+  $('backBtn').classList.toggle('hidden',id==='sWelcome'||id==='sEnd');$('homeBtn').classList.toggle('hidden',id==='sWelcome');resetHome()}
+function inGame(){return S.t0&&!S.done&&/^sS/.test(cur)}
+function goBack(){sfx.click();if(cur==='sBoard'){show(boardFrom);return}
+  if(cur==='sS3'){show('sS2');return}if(cur==='sS2'){show('sS1');return}if(cur==='sS1'){goHome();return}}
+function resetHome(){var h=$('homeBtn');h.classList.remove('confirm');h.innerHTML='🏠 <span class="t">דף ראשי</span>';h.dataset.c=''}
+function goHome(){var h=$('homeBtn');
+  if(inGame()&&h.dataset.c!=='1'){h.dataset.c='1';h.classList.add('confirm');h.innerHTML='🏠 <span class="t">לחצו שוב ליציאה מהמשחק</span>';sfx.wrong();return}
+  restart()}
 function say(t){try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang='he-IL';u.rate=0.85;speechSynthesis.speak(u)}catch(e){}}
 function fmt(s){var m=Math.floor(s/60),x=s%60;return (m<10?'0':'')+m+':'+(x<10?'0':'')+x}
 function elapsed(){return Math.floor((Date.now()-S.t0)/1000)}
@@ -345,7 +360,7 @@ function goS1(){var h='<span class="tag">תחנה 1 מתוך 3</span><h2>🛰️
   h+='<div class="actions"><button class="pri big" onclick="done1()">פתיחת מנעול 1 🔓</button></div>';
   $('s1').innerHTML=h;show('sS1')}
 function pickHyp(b){S.hyp=b.textContent;sfx.click();document.querySelectorAll('#hypCh button').forEach(function(x){x.classList.toggle('sel',x===b)});$('e1').textContent=''}
-function done1(){
+function done1(){if(S.locks>=1){show('sS2');return}
   if(S.team==='A'){var v=$('a1').value.trim();if(!v){$('e1').textContent='כתבו השערה לפני שממשיכים.';sfx.wrong();return}S.hyp=v}
   else if(!S.hyp){$('e1').textContent='בחרו השערה לפני שממשיכים.';sfx.wrong();return}
   unlock();countdown()}
@@ -381,7 +396,7 @@ function erupt(){var w=$('cupwrap');w.classList.add('erupt');sfx.bubbles();
 
 /* ---------- station 3: lab door ---------- */
 var BANK=['בועות','גז','קצף','חומצה','בסיס','תגובה כימית','נוצר','נוצרו','פחמן דו־חמצני','כשמערבבים'];
-function goS3(){var h='<span class="tag">תחנה 3 מתוך 3</span><h2>🚪 דלת המעבדה · המנעול האחרון</h2>'+
+function goS3(){if(S.s3){show('sS3');return}S.s3=true;var h='<span class="tag">תחנה 3 מתוך 3</span><h2>🚪 דלת המעבדה · המנעול האחרון</h2>'+
   '<div class="doorwrap"><div class="door" id="door"><div class="light">☀️</div><div class="pan pl"><span class="lockic">🔒</span></div><div class="pan pr"></div></div></div>';
   if(S.team==='A'){h+='<div class="letter"><b>📜 מכתב הפרופסור</b><p class="dense">יש לתעד את התגובה המתרחשת תוך התייחסות לשינויים הנצפים במערכת, ולהסיק מסקנה בהתבסס על התצפית תוך בחינת תקפות ההשערה.</p></div>'+
     '<label class="lbl" for="a2">תעדו את התצפית:</label><textarea id="a2"></textarea>'+
@@ -440,7 +455,7 @@ function store(a){try{localStorage.setItem(KEY,JSON.stringify(a))}catch(e){}}
 var mem=[];
 function saveScore(){var rec={id:S.t0,name:S.name,team:S.team,locks:S.locks,time:S.time,win:S.win,stars:S.stars,feel:S.feel};
   var a=load();if(!a.length&&mem.length)a=mem;var i=a.findIndex(function(x){return x.id===rec.id});if(i>=0)a[i]=rec;else a.push(rec);mem=a;store(a)}
-function showBoard(){var a=load();if(!a.length)a=mem;
+function showBoard(){if(cur!=='sBoard')boardFrom=cur;var a=load();if(!a.length)a=mem;
   a=a.slice().sort(function(x,y){return (y.locks-x.locks)||(x.time-y.time)});
   $('rows').innerHTML=a.length?a.map(function(r,i){return '<tr><td>'+(i+1)+'</td><td>'+esc(r.name)+'</td><td>'+(r.team==='A'?'📜 מכתב':'📟 מכשיר')+'</td><td>'+r.locks+'/3'+(r.win?' 🎉':'')+'</td><td>'+fmt(r.time)+'</td><td>'+(r.stars?'⭐'.repeat(r.stars):'—')+'</td><td>'+(r.feel||'')+'</td></tr>'}).join(''):'<tr><td colspan="7" style="text-align:center;color:var(--muted)">עדיין אין תוצאות</td></tr>';
   function sum(t){var g=a.filter(function(r){return r.team===t}),w=g.filter(function(r){return r.win});var avg=w.length?Math.round(w.reduce(function(s,r){return s+r.time},0)/w.length):null;
