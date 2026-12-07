@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl">
+<html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -231,73 +231,64 @@ tr.click:hover td{background:#f7f9ff}
 fieldset{border:2px solid var(--line);border-radius:16px;padding:12px 14px;margin:0 0 14px}
 legend{font-weight:800;padding:0 6px}
 footer{text-align:center;color:var(--muted);font-size:14px;padding:16px;border-top:1px solid var(--line);background:var(--card)}
+
+body.ar-ui{font-family:'Noto Sans Arabic','Heebo',sans-serif}
+.he,.he input,.he textarea,.he button,.he select{font-family:'Heebo',sans-serif}
+textarea.he{font-family:'Heebo',sans-serif}
+.sub2{opacity:.85;font-size:16px}
+.room .sub2{display:block;font-size:15px;opacity:.9}
 </style>
 </head>
-<body>
+<body class="ar-ui">
 <header class="top"><div class="hd">
-  <div class="brand"><div class="seal">חוכמה<br>תבונה<br>ודעת</div><div><b>מעבדת השפה</b><small>חדר בריחה מדעי · מדע בעברית בלי מחסומים</small></div></div>
-  <button class="icon navbtn hidden" id="backBtn" onclick="goBack()" aria-label="חזרה לאחור">→ <span class="t">חזרה</span></button>
-  <button class="icon navbtn hidden" id="homeBtn" onclick="goHome()" aria-label="לדף הראשי">🏠 <span class="t">דף ראשי</span></button>
+  <div class="brand"><div class="seal">חוכמה<br>תבונה<br>ודעת</div><div><b data-t="brand"></b><small data-t="brandSub"></small></div></div>
+  <button class="icon navbtn hidden" id="backBtn" onclick="goBack()">→ <span class="t" data-t="back"></span></button>
+  <button class="icon navbtn hidden" id="homeBtn" onclick="goHome()"></button>
   <span class="sync hidden" id="syncTag"></span>
-  <div class="locks" id="locks" aria-label="מנעולים" style="visibility:hidden"><span class="lk">🔒</span><span class="lk">🔒</span><span class="lk">🔒</span></div>
+  <div class="locks" id="locks" style="visibility:hidden"><span class="lk">🔒</span><span class="lk">🔒</span><span class="lk">🔒</span></div>
   <div class="clock" id="clock">00:00</div>
-  <button class="icon" id="mute" aria-label="צליל">🔊</button>
+  <button class="icon navbtn" id="langBtn" onclick="toggleLang()"></button>
+  <button class="icon" id="mute" aria-label="sound">🔊</button>
 </div></header>
 
 <main><div class="wrap">
 
-<!-- WELCOME -->
 <section class="screen on" id="sWelcome">
-  <div class="hero">
-    <h2>🔐 הפרופסור נעל את המעבדה!</h2>
-    <p>פרופסור מפוזר יצא לחופשה ושכח אתכם בפנים. בכל חדר במעבדה מחכה <b>ניסוי מדעי</b> אחר, ועל כל דלת יש <b>3 מנעולים</b>. בצעו את הניסוי, פתחו את המנעולים – וברחו!</p>
-    <p class="ar">البروفيسور أقفل المختبر! في كلّ غرفة تجربة علميّة مختلفة وثلاثة أقفال. نفّذوا التجربة، افتحوا الأقفال واهربوا!</p>
-  </div>
+  <div class="hero"><h2 data-t="heroT"></h2><p data-t="heroP"></p><p class="sub2" data-t="heroP2"></p></div>
   <div class="card">
-    <h3>🎒 כניסת תלמידים</h3>
+    <h3 data-t="stuT"></h3>
     <div class="row2">
-      <div><label class="lbl" for="ccode">קוד כיתה (מהמורה)</label><input type="text" id="ccode" class="codein" maxlength="6" autocomplete="off" placeholder="ABC12"></div>
-      <div><label class="lbl" for="uname">מה השם שלך?</label><input type="text" id="uname" autocomplete="off" placeholder="השם שלי"></div>
+      <div><label class="lbl" for="ccode" data-t="codeL"></label><input type="text" id="ccode" class="codein" maxlength="6" autocomplete="off" placeholder="ABC12"></div>
+      <div><label class="lbl" for="uname" data-t="nameL"></label><input type="text" id="uname" autocomplete="off" data-tp="nameP"></div>
     </div>
     <div class="err" id="nameErr"></div>
-    <div class="actions"><button class="pri big" id="enterBtn" onclick="enter()">כניסה למעבדה ←</button></div>
-    <p class="note" style="margin:8px 0 0">אין קוד כיתה? אפשר להשאיר ריק ולשחק בלי מעקב של המורה.</p>
+    <div class="actions"><button class="pri big" id="enterBtn" onclick="enter()" data-t="enter"></button></div>
+    <p class="note" style="margin:8px 0 0" data-t="noCode"></p>
   </div>
-  <div class="howto">
-    <b>📌 מה עליכם לעשות?</b>
-    <ol>
-      <li>כתבו את קוד הכיתה ואת השם שלכם.</li>
-      <li>בחרו חדר (ניסוי) ואת הצוות שקיבלתם מהמורה.</li>
-      <li>בכל תחנה: קראו את ההוראות, בצעו את המשימה ופתחו מנעול 🔓</li>
-      <li>פתחתם 3 מנעולים? ברחתם! 🎉</li>
-    </ol>
-    <p class="ar" style="margin:0">اكتبوا رمز الصفّ واسمكم، اختاروا غرفة وفريقًا، نفّذوا مهمّة كلّ محطّة وافتحوا الأقفال الثلاثة.</p>
-  </div>
+  <div class="howto"><b data-t="howT"></b><ol data-t="howL"></ol></div>
   <div class="links">
-    <button class="link" onclick="showTeacher()">🧑‍🏫 כניסת מורים</button>
-    <button class="link" onclick="showBoard()">🏆 לוח התוצאות במכשיר הזה</button>
+    <button class="link" onclick="showTeacher()" data-t="tEntry"></button>
+    <button class="link" onclick="showBoard()" data-t="boardLink"></button>
   </div>
 </section>
 
-<!-- ROOMS -->
 <section class="screen" id="sRooms">
-  <h2>🚪 בחרו חדר במעבדה</h2>
+  <h2 data-t="roomsT"></h2>
   <p class="note" style="margin-top:0" id="roomsNote"></p>
   <div class="rooms" id="rooms"></div>
 </section>
 
-<!-- TEAM -->
 <section class="screen" id="sTeam">
   <div class="hero" id="teamHero"></div>
   <div class="map">
-    <div class="stop s1"><div class="em">🛰️</div><b>מרכז הבקרה</b><small>משערים</small></div>
-    <div class="stop s2"><div class="em">👨‍🍳</div><b>מטבח המדע</b><small>מבצעים את הניסוי</small></div>
-    <div class="stop s3"><div class="em">🚪</div><b>דלת המעבדה</b><small>מסיקים מסקנה</small></div>
+    <div class="stop s1"><div class="em">🛰️</div><b data-t="st1"></b><small data-t="st1s"></small></div>
+    <div class="stop s2"><div class="em">👨‍🍳</div><b data-t="st2"></b><small data-t="st2s"></small></div>
+    <div class="stop s3"><div class="em">🚪</div><b data-t="st3"></b><small data-t="st3s"></small></div>
   </div>
-  <p style="font-weight:700;margin:0 0 10px">באיזה צוות אתם?</p>
+  <p style="font-weight:700;margin:0 0 10px" data-t="whichTeam"></p>
   <div class="teams">
-    <button onclick="start('A')"><span class="em">📜</span><b>צוות "מכתב הפרופסור"</b><small>הדף הלבן</small></button>
-    <button class="tB" onclick="start('B')"><span class="em">📟</span><b>צוות "מכשיר התרגום"</b><small>הדף הירוק</small></button>
+    <button onclick="start('A')"><span class="em">📜</span><b data-t="teamA"></b><small data-t="pageA"></small></button>
+    <button class="tB" onclick="start('B')"><span class="em">📟</span><b data-t="teamB"></b><small data-t="pageB"></small></button>
   </div>
 </section>
 
@@ -305,204 +296,295 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:16px;border-t
 <section class="screen" id="sS2"><div class="scene kitchen" id="s2"></div></section>
 <section class="screen" id="sS3"><div class="scene lab" id="s3"></div></section>
 
-<!-- END -->
 <section class="screen" id="sEnd">
   <div class="endhero" id="endHero"></div>
-  <div class="howto"><b>📌 כמעט סיימתם!</b>
-    <ol>
-      <li>בחרו איך הרגשתם במהלך המשימה.</li>
-      <li>לחצו "מה היה אצל הצוות השני?" וגלו מה קיבלו האחרים.</li>
-      <li>הורידו תעודה, ולחצו "משתתף/ת הבא/ה" או "חדר נוסף".</li>
-    </ol>
-  </div>
-  <div class="card"><b>📝 דוח המעבדה שלך</b><div class="report" id="endReport"></div></div>
+  <div class="howto"><b data-t="almostT"></b><ol data-t="almostL"></ol></div>
+  <div class="card"><b data-t="repT"></b><div class="report" id="endReport"></div></div>
   <div class="science" id="endSci"></div>
-  <div class="card" style="text-align:center">
-    <b>איך הרגשת במהלך המשימה?</b>
-    <div class="feel" id="feel">
-      <button data-f="תסכול">😣<span>תסכול</span></button><button data-f="בלבול">😕<span>בלבול</span></button><button data-f="לחץ">😬<span>לחץ</span></button><button data-f="ביטחון">🙂<span>ביטחון</span></button><button data-f="הצלחה">🤩<span>הצלחה</span></button>
-    </div>
-  </div>
+  <div class="card" style="text-align:center"><b data-t="feelQ"></b><div class="feel" id="feel"></div></div>
   <div class="actions" style="justify-content:center">
-    <button onclick="peek()">👀 מה היה אצל הצוות השני?</button>
-    <button onclick="certificate()">🎖️ הורדת תעודה</button>
-    <button onclick="anotherRoom()">🚪 חדר נוסף</button>
-    <button class="pri big" onclick="restart()">משתתף/ת הבא/ה ←</button>
+    <button onclick="peek()" data-t="peekB"></button>
+    <button onclick="certificate()" data-t="certB"></button>
+    <button onclick="anotherRoom()" data-t="roomB"></button>
+    <button class="pri big" onclick="restart()" data-t="nextB"></button>
   </div>
   <div class="card peek hidden" id="peekBox" style="margin-top:16px"></div>
 </section>
 
-<!-- LOCAL BOARD -->
 <section class="screen" id="sBoard">
-  <h2>🏆 לוח התוצאות במכשיר הזה</h2>
-  <p class="note" style="margin-top:0">כל מי ששיחק במכשיר הזה. למעקב אחרי כל הכיתה בכל המכשירים – "כניסת מורים".</p>
+  <h2 data-t="boardT"></h2>
+  <p class="note" style="margin-top:0" data-t="boardN"></p>
   <div class="sum" id="sum"></div>
-  <div class="card" style="overflow-x:auto"><table><thead><tr><th>#</th><th>שם</th><th>חדר</th><th>צוות</th><th>מנעולים</th><th>זמן</th><th>⭐</th><th>תחושה</th></tr></thead><tbody id="rows"></tbody></table></div>
-  <div class="actions"><button id="clearBtn" onclick="clearBoard()">ניקוי הלוח</button></div>
+  <div class="card" style="overflow-x:auto"><table><thead><tr id="bHead"></tr></thead><tbody id="rows"></tbody></table></div>
+  <div class="actions"><button id="clearBtn" onclick="clearBoard()"></button></div>
 </section>
 
-<!-- TEACHER LOGIN -->
 <section class="screen" id="sTeacher">
-  <h2>🧑‍🏫 כניסת מורים</h2>
-  <p class="note" style="margin-top:0">פתחו כיתה וקבלו קוד. התלמידים נכנסים עם הקוד מהטלפון, ואתם רואים בזמן אמת מי באיזו תחנה, זמנים, דוחות ותחושות.</p>
+  <h2 data-t="tEntryT"></h2>
+  <p class="note" style="margin-top:0" data-t="tEntryN"></p>
   <div class="row2">
     <div class="card">
-      <h3>➕ כיתה חדשה</h3>
-      <label class="lbl" for="tcName">שם הכיתה</label><input type="text" id="tcName" placeholder="ט׳2 – אבן ח׳לדון">
-      <label class="lbl" for="tcTeacher">שם המורה</label><input type="text" id="tcTeacher" placeholder="השם שלך">
-      <label class="lbl" for="tcPin">קוד סודי למורה (4 ספרות)</label><input type="password" id="tcPin" inputmode="numeric" maxlength="8" placeholder="••••">
+      <h3 data-t="newClass"></h3>
+      <label class="lbl" for="tcName" data-t="clName"></label><input type="text" id="tcName" data-tp="clNameP">
+      <label class="lbl" for="tcTeacher" data-t="tName"></label><input type="text" id="tcTeacher" data-tp="tNameP">
+      <label class="lbl" for="tcPin" data-t="pinL"></label><input type="password" id="tcPin" inputmode="numeric" maxlength="8" placeholder="••••">
       <div class="err" id="tcErr"></div>
-      <div class="actions"><button class="pri" onclick="createClass()">פתיחת כיתה</button></div>
+      <div class="actions"><button class="pri" onclick="createClass()" data-t="openNew"></button></div>
     </div>
     <div class="card">
-      <h3>📂 כיתה קיימת</h3>
-      <label class="lbl" for="toCode">קוד הכיתה</label><input type="text" id="toCode" class="codein" maxlength="6" placeholder="ABC12">
-      <label class="lbl" for="toPin">הקוד הסודי</label><input type="password" id="toPin" inputmode="numeric" maxlength="8" placeholder="••••">
+      <h3 data-t="oldClass"></h3>
+      <label class="lbl" for="toCode" data-t="clCode"></label><input type="text" id="toCode" class="codein" maxlength="6" placeholder="ABC12">
+      <label class="lbl" for="toPin" data-t="pinL2"></label><input type="password" id="toPin" inputmode="numeric" maxlength="8" placeholder="••••">
       <div class="err" id="toErr"></div>
-      <div class="actions"><button class="pri" onclick="openClass()">כניסה ללוח</button></div>
+      <div class="actions"><button class="pri" onclick="openClass()" data-t="toBoard"></button></div>
       <div id="recent"></div>
     </div>
   </div>
 </section>
 
-<!-- DASHBOARD -->
 <section class="screen" id="sDash">
   <div class="dashhead">
     <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center">
       <div><h2 id="dTitle" style="margin:0"></h2><div id="dSub" style="opacity:.85"></div></div>
-      <div style="font-size:15px"><span class="live"></span><span id="dLive">מתעדכן…</span></div>
+      <div style="font-size:15px"><span class="live"></span><span id="dLive"></span></div>
     </div>
     <div class="bigcode" id="dCode"></div>
-    <div style="text-align:center;font-size:15px;opacity:.9">התלמידים נכנסים לאתר וכותבים את הקוד · <span dir="ltr" id="dLink"></span> <button class="sm" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.4)" onclick="copyLink()">📋 העתקה</button></div>
+    <div style="text-align:center;font-size:15px;opacity:.9"><span data-t="dJoin"></span> · <span dir="ltr" id="dLink"></span> <button class="sm" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.4)" onclick="copyLink()" data-t="copy"></button></div>
   </div>
   <div class="tabs" id="dTabs">
-    <button class="on" data-t="live" onclick="dTab('live')">📡 מעקב חי</button>
-    <button data-t="exps" onclick="dTab('exps')">🧪 ניסויים בכיתה</button>
+    <button class="on" data-tab="live" onclick="dTab('live')" data-t="tabLive"></button>
+    <button data-tab="exps" onclick="dTab('exps')" data-t="tabExps"></button>
   </div>
   <div id="tLive">
     <div class="sum" id="dSum"></div>
     <div class="actions" style="margin:0 0 10px">
       <select id="dFilter" style="width:auto" onchange="renderDash()"></select>
-      <button class="sm" onclick="exportCSV()">⬇️ ייצוא לאקסל (CSV)</button>
-      <button class="sm" id="dClear" onclick="clearClass()">🗑️ ניקוי תוצאות</button>
+      <button class="sm" onclick="exportCSV()" data-t="csv"></button>
+      <button class="sm" id="dClear" onclick="clearClass()"></button>
     </div>
-    <div class="card" style="overflow-x:auto;padding:10px"><table><thead><tr><th>שם</th><th>חדר</th><th>צוות</th><th>איפה?</th><th>🔓</th><th>זמן</th><th>טעויות</th><th>תחושה</th></tr></thead><tbody id="dRows"></tbody></table>
-    <p class="note" style="margin:8px 4px 0">לחצו על שורה כדי לראות את ההשערה, התצפית והמסקנה של התלמיד.</p></div>
+    <div class="card" style="overflow-x:auto;padding:10px"><table><thead><tr id="dHead"></tr></thead><tbody id="dRows"></tbody></table>
+    <p class="note" style="margin:8px 4px 0" data-t="rowHint"></p></div>
   </div>
   <div id="tExps" class="hidden">
-    <div class="card"><h3>אילו חדרים פתוחים לכיתה?</h3><div id="expList"></div>
-      <div class="actions"><button class="pri" onclick="newExp()">➕ ניסוי חדש משלי</button></div>
+    <div class="card"><h3 data-t="expsT"></h3><div id="expList"></div>
+      <div class="actions"><button class="pri" onclick="newExp()" data-t="newExp"></button></div>
       <div class="err" id="expErr"></div></div>
   </div>
 </section>
 
-<!-- BUILDER -->
 <section class="screen" id="sBuilder">
-  <h2>✍️ ניסוי חדש משלי</h2>
-  <p class="note" style="margin-top:0">כתבו את הניסוי בעברית פשוטה, והמערכת תבנה ממנו חדר בריחה לשני הצוותים. בצוות "מכשיר התרגום" יופיעו הקראה, תרגום לערבית ופתיחי משפטים. את "מכתב הפרופסור" בעברית אקדמית אפשר לכתוב בעצמכם, ואם תשאירו ריק – המערכת תנסח אותו.</p>
-  <fieldset><legend>🏷️ פרטי החדר</legend>
+  <h2 data-t="bT"></h2>
+  <p class="note" style="margin-top:0" data-t="bN"></p>
+  <fieldset><legend data-t="bF1"></legend>
     <div class="row3">
-      <div><label class="lbl" for="bName">שם הניסוי</label><input type="text" id="bName" placeholder="הבלון המתנפח"></div>
-      <div><label class="lbl" for="bAr">השם בערבית</label><input type="text" id="bAr" class="ar" placeholder="البالون المنتفخ"></div>
-      <div><label class="lbl" for="bIcon">סמל</label><select id="bIcon"><option>🧪</option><option>🎈</option><option>🧲</option><option>💡</option><option>🌱</option><option>🧊</option><option>🍋</option><option>🔥</option><option>🌊</option><option>⚗️</option></select></div>
+      <div><label class="lbl" for="bName" data-t="bName"></label><input type="text" id="bName" placeholder="הבלון המתנפח"></div>
+      <div><label class="lbl" for="bAr" data-t="bAr"></label><input type="text" id="bAr" class="ar" placeholder="البالون المنتفخ"></div>
+      <div><label class="lbl" for="bIcon" data-t="bIcon"></label><select id="bIcon"><option>🧪</option><option>🎈</option><option>🧲</option><option>💡</option><option>🌱</option><option>🧊</option><option>🍋</option><option>🔥</option><option>🌊</option><option>⚗️</option></select></div>
     </div>
-    <label class="lbl" for="bStory">משפט פתיחה לסיפור (לא חובה)</label><input type="text" id="bStory" placeholder="נפחו את הבלון של הפרופסור בלי לנשוף">
+    <div class="row2">
+      <div><label class="lbl" for="bStoryAr" data-t="bStoryAr"></label><input type="text" id="bStoryAr" class="ar" placeholder="انفخوا بالون البروفيسور بدون أن تنفخوا"></div>
+      <div><label class="lbl" for="bStory" data-t="bStory"></label><input type="text" id="bStory" placeholder="נפחו את הבלון של הפרופסור בלי לנשוף"></div>
+    </div>
   </fieldset>
-  <fieldset><legend>🛰️ תחנה 1 – השערה</legend>
-    <label class="lbl" for="bQ">שאלת ההשערה (בעברית פשוטה)</label><input type="text" id="bQ" placeholder="מה יקרה לבלון כשנערבב חומץ וסודה בבקבוק?">
-    <label class="lbl" for="bQar">השאלה בערבית (לא חובה)</label><input type="text" id="bQar" class="ar">
+  <fieldset><legend data-t="bF2"></legend>
+    <label class="lbl" for="bQ" data-t="bQ"></label><input type="text" id="bQ" placeholder="מה יקרה לבלון כשנערבב חומץ וסודה בבקבוק?">
+    <label class="lbl" for="bQar" data-t="bQar"></label><input type="text" id="bQar" class="ar" placeholder="ماذا سيحدث للبالون؟">
     <div class="row3">
-      <div><label class="lbl">תשובה 1</label><input type="text" id="bO1" placeholder="הבלון יתנפח"></div>
-      <div><label class="lbl">תשובה 2</label><input type="text" id="bO2" placeholder="לא יקרה כלום"></div>
-      <div><label class="lbl">תשובה 3</label><input type="text" id="bO3" placeholder="הבלון יתפוצץ"></div>
+      <div><label class="lbl" data-t="bO1"></label><input type="text" id="bO1" placeholder="הבלון יתנפח"></div>
+      <div><label class="lbl" data-t="bO2"></label><input type="text" id="bO2" placeholder="לא יקרה כלום"></div>
+      <div><label class="lbl" data-t="bO3"></label><input type="text" id="bO3" placeholder="הבלון יתפוצץ"></div>
     </div>
-    <label class="lbl" for="bA1">📜 מכתב הפרופסור לתחנה 1 (לא חובה)</label><textarea id="bA1"></textarea>
+    <label class="lbl" for="bA1" data-t="bA1"></label><textarea id="bA1"></textarea>
   </fieldset>
-  <fieldset><legend>👨‍🍳 תחנה 2 – ביצוע (3 חומרים, לפי הסדר)</legend>
+  <fieldset><legend data-t="bF3"></legend>
     <div id="bSteps"></div>
-    <p class="lbl">2 חומרים "מלכודת" שלא צריך</p>
+    <p class="lbl" data-t="bTraps"></p>
     <div class="row2" id="bExtra"></div>
     <div class="row3">
-      <div><label class="lbl" for="bFx">מה קורה בכוס בסוף?</label><select id="bFx"><option value="foam">🌋 קצף ובועות</option><option value="color">🎨 שינוי צבע</option><option value="swirl">🌈 צבעים מסתחררים</option><option value="sparkle">✨ ניצוצות</option></select></div>
-      <div><label class="lbl" for="bC1">צבע הנוזל</label><input type="color" id="bC1" value="#dff1ff" style="width:100%;height:46px"></div>
-      <div><label class="lbl" for="bC2">צבע בסוף</label><input type="color" id="bC2" value="#ff8fa3" style="width:100%;height:46px"></div>
+      <div><label class="lbl" for="bFx" data-t="bFx"></label><select id="bFx"></select></div>
+      <div><label class="lbl" for="bC1" data-t="bC1"></label><input type="color" id="bC1" value="#dff1ff" style="width:100%;height:46px"></div>
+      <div><label class="lbl" for="bC2" data-t="bC2"></label><input type="color" id="bC2" value="#ff8fa3" style="width:100%;height:46px"></div>
     </div>
-    <label class="lbl" for="bA2">📜 מכתב הפרופסור לתחנה 2 (לא חובה)</label><textarea id="bA2"></textarea>
+    <label class="lbl" for="bA2" data-t="bA2"></label><textarea id="bA2"></textarea>
   </fieldset>
-  <fieldset><legend>🚪 תחנה 3 – תצפית ומסקנה</legend>
+  <fieldset><legend data-t="bF4"></legend>
     <div class="row3">
-      <div><label class="lbl" for="bOk">התצפית הנכונה</label><input type="text" id="bOk" placeholder="הבלון התנפח"></div>
-      <div><label class="lbl" for="bNo1">תצפית שגויה 1</label><input type="text" id="bNo1" placeholder="אין שינוי"></div>
-      <div><label class="lbl" for="bNo2">תצפית שגויה 2</label><input type="text" id="bNo2" placeholder="הבקבוק נשבר"></div>
+      <div><label class="lbl" for="bOk" data-t="bOk"></label><input type="text" id="bOk" placeholder="הבלון התנפח"></div>
+      <div><label class="lbl" for="bNo1" data-t="bNo1"></label><input type="text" id="bNo1" placeholder="אין שינוי"></div>
+      <div><label class="lbl" for="bNo2" data-t="bNo2"></label><input type="text" id="bNo2" placeholder="הבקבוק נשבר"></div>
     </div>
-    <label class="lbl" for="bBank">מילים לבנק המילים (מופרדות בפסיק)</label><input type="text" id="bBank" placeholder="גז, בלון, התנפח, חומצה, בסיס, נוצר">
-    <label class="lbl" for="bSci">ההסבר המדעי (יופיע בסוף)</label><textarea id="bSci" placeholder="כשמערבבים חומץ וסודה נוצר גז, והגז ממלא את הבלון."></textarea>
-    <label class="lbl" for="bA3">📜 מכתב הפרופסור לתחנה 3 (לא חובה)</label><textarea id="bA3"></textarea>
+    <label class="lbl" for="bBank" data-t="bBank"></label><input type="text" id="bBank" placeholder="גז, בלון, התנפח, חומצה, בסיס, נוצר">
+    <div class="row2">
+      <div><label class="lbl" for="bSciAr" data-t="bSciAr"></label><textarea id="bSciAr" class="ar" placeholder="عندما نخلط الخلّ مع الصودا يتكوّن غاز، والغاز يملأ البالون."></textarea></div>
+      <div><label class="lbl" for="bSci" data-t="bSci"></label><textarea id="bSci" placeholder="כשמערבבים חומץ וסודה נוצר גז, והגז ממלא את הבלון."></textarea></div>
+    </div>
+    <label class="lbl" for="bA3" data-t="bA3"></label><textarea id="bA3"></textarea>
   </fieldset>
   <div class="err" id="bErr"></div>
-  <div class="actions"><button class="pri big" onclick="saveExp()">💾 שמירת הניסוי לכיתה</button><button onclick="previewExp()">👀 לנסות בעצמי</button></div>
+  <div class="actions"><button class="pri big" onclick="saveExp()" data-t="bSave"></button><button onclick="previewExp()" data-t="bTry"></button></div>
 </section>
 
 </div></main>
 
-<footer>פיתוח והנגשה מתוקשבים: מייס עודה · מדריכה במחוז הצפון וחיפה · © כל הזכויות שמורות</footer>
+<footer data-t="foot"></footer>
 
 <script>
 /* =========================================================
-   EXPERIMENTS
+   INTERFACE LANGUAGE  (ar = default, he = option)
+   Experiment content (letters, steps, bank, starters) stays Hebrew on purpose.
+   ========================================================= */
+var I18N={
+ar:{brand:'مختبر اللغة',brandSub:'غرفة هروب علميّة · العلوم بالعبريّة بلا حواجز',back:'رجوع',home:'الرئيسيّة',homeConfirm:'اضغطوا مرّة أخرى للخروج',langBtn:'עברית',
+ heroT:'🔐 البروفيسور أقفل المختبر!',heroP:'بروفيسور شارد الذهن خرج في إجازة ونسيكم في الداخل. في كلّ غرفة من المختبر تنتظركم <b>تجربة علميّة</b> مختلفة، وعلى كلّ باب <b>3 أقفال</b>. نفّذوا التجربة، افتحوا الأقفال – واهربوا!',heroP2:'הפרופסור נעל את המעבדה! בצעו את הניסוי, פתחו את המנעולים וברחו.',
+ stuT:'🎒 دخول الطلّاب',codeL:'رمز الصفّ (من المعلّم)',nameL:'ما اسمك؟',nameP:'اسمي',enter:'الدخول إلى المختبر ←',connecting:'جارٍ الاتّصال…',noCode:'لا يوجد رمز صفّ؟ يمكن تركه فارغًا واللعب بدون متابعة المعلّم.',
+ howT:'📌 ماذا عليكم أن تفعلوا؟',howL:'<li>اكتبوا رمز الصفّ واسمكم.</li><li>اختاروا غرفة (تجربة) والفريق الذي أعطاكم إيّاه المعلّم.</li><li>في كلّ محطّة: اقرأوا التعليمات، نفّذوا المهمّة وافتحوا قفلًا 🔓</li><li>فتحتم 3 أقفال؟ لقد هربتم! 🎉</li>',
+ tEntry:'🧑‍🏫 دخول المعلّمين',boardLink:'🏆 لوحة النتائج في هذا الجهاز',
+ nameReq:'اكتبوا اسمكم قبل البدء.',noClass:'لم نجد صفًّا بهذا الرمز. تأكّدوا مع المعلّم.',noServer:'لا يوجد اتّصال بخادم الصفّ الآن. يمكن حذف الرمز واللعب بدون متابعة.',
+ roomsT:'🚪 اختاروا غرفة في المختبر',roomsHi:'مرحبًا {n}! كلّ غرفة تجربة مختلفة.',noRooms:'لم يفتح المعلّم غرفًا بعد.',
+ teamDefault:'نفّذوا التجربة وافتحوا الأقفال الثلاثة',threeSt:'أمامكم 3 محطّات.',st1:'مركز التحكّم',st1s:'نفترض',st2:'مطبخ العلوم',st2s:'ننفّذ التجربة',st3:'باب المختبر',st3s:'نستنتج',
+ whichTeam:'في أيّ فريق أنتم؟',teamA:'فريق «رسالة البروفيسور»',pageA:'الورقة البيضاء',teamB:'فريق «جهاز الترجمة»',pageB:'الورقة الخضراء',teamAs:'📜 رسالة',teamBs:'📟 جهاز',
+ stTag:'المحطّة {i} من 3',s1T:'🛰️ مركز التحكّم',s1A:'وصلت رسالة من مركز التحكّم. نفّذوا التعليمات لتفتحوا القفل الأوّل.',s1B:'وصلت رسالة من مركز التحكّم. جهاز الترجمة يساعدكم.',letter:'📜 رسالة البروفيسور',gadget:'📟 جهاز الترجمة · 1/3',listen:'🔊 استماع',
+ e1A:'اكتبوا فرضيّة قبل المتابعة.',e1B:'اختاروا فرضيّة قبل المتابعة.',go1:'فتح القفل 1 🔓',launchTo:'🛰️ إطلاق إلى مطبخ العلوم…',launch:'إطلاق!',
+ s2T:'👨‍🍳 مطبخ العلوم',s2I:'الشيف العالِم ينتظركم! اضغطوا على المواد الصحيحة بالترتيب الصحيح. الشيف يعطي نجومًا ⭐',chef:'الشيف:',okNext:'👍 ممتاز! الآن الخطوة {n}.',wrongB:'🙅 ليس هذا. استمعوا إلى الخطوة {n} 🔊',wrongA:'❌ خطأ',go2:'إلى باب المختبر ←',waitH:'⏳ تمرّ بضع ساعات…',expDone:'✨ نجحت التجربة!',
+ s3T:'🚪 باب المختبر · القفل الأخير',repCard:'✍️ تقرير المختبر',repHint:'أكملوا الجمل. اضغطوا على كلمة لإضافتها إلى الجملة التي يقف فيها المؤشّر.',lookAgain:'انظروا مرّة أخرى 👀',correct:'صحيح!',
+ e3A:'أجيبوا عن السؤالين قبل فتح الباب.',e3obs:'اختاروا ماذا رأيتم.',e3fill:'أكملوا كلّ الجمل.',go3:'فتح القفل الأخير 🔓',
+ win:'🎉 هربتم من المختبر!',lose:'⏰ انتهى الوقت… بقي الباب مقفلًا',locksK:'🔓 {n} / 3 أقفال',
+ almostT:'📌 أوشكتم على الانتهاء!',almostL:'<li>اختاروا كيف شعرتم خلال المهمّة.</li><li>اضغطوا «ماذا كان عند الفريق الآخر؟» واكتشفوا ماذا حصل الآخرون.</li><li>نزّلوا الشهادة، ثمّ اضغطوا «المشارك التالي» أو «غرفة أخرى».</li>',
+ repT:'📝 تقرير المختبر الخاصّ بك',sciT:'🔬 ماذا حدث في التجربة؟',feelQ:'كيف شعرت خلال المهمّة؟',peekB:'👀 ماذا كان عند الفريق الآخر؟',certB:'🎖️ تنزيل الشهادة',roomB:'🚪 غرفة أخرى',nextB:'المشارك التالي ←',
+ peekBT:'📟 هكذا بدا الأمر عند فريق «جهاز الترجمة»:',peekAT:'📜 هكذا بدا الأمر عند فريق «رسالة البروفيسور»:',peekB1:'سؤال قصير: «{q}» + 🔊 قراءة صوتيّة + ترجمة إلى العربيّة + {n} إجابات للاختيار.',peekB2:'كلّ مادّة على الرفّ مكتوبة بالعربيّة أيضًا، وكلّ خطوة تُقرأ بصوت.',peekB3:'اختيار المشاهدة، بدايات جمل جاهزة وبنك كلمات.',peekBn:'⏱️ بدون حدّ زمنيّ',peekAn:'⏱️ 5 دقائق · بدون قراءة صوتيّة · بدون ترجمة · بدون بدايات جمل',peekEnd:'💡 التجربة نفسها. العلم نفسه. الفرق الوحيد: اللغة.',
+ certWin:'شهادة عالِم/ة متميّز/ة',certTry:'شهادة عالِم/ة شجاع/ة',certTo:'تُمنح لـ',certOk:'على الهروب الناجح من غرفة: ',certPart:'على المشاركة في غرفة: ',certT:'الوقت',certL:'الأقفال',certS:'النجوم',certFile:'شهادة',
+ boardT:'🏆 لوحة النتائج في هذا الجهاز',boardN:'كلّ من لعب في هذا الجهاز. لمتابعة الصفّ كلّه في كلّ الأجهزة – «دخول المعلّمين».',
+ hNo:'#',hName:'الاسم',hRoom:'الغرفة',hTeam:'الفريق',hLocks:'الأقفال',hTime:'الوقت',hFeel:'الشعور',hWhere:'أين؟',hMist:'أخطاء',noRes:'لا توجد نتائج بعد',clear:'مسح اللوحة',clearSure:'اضغطوا مرّة أخرى لتأكيد الحذف',
+ escaped:'هربوا:',of:'من',avgT:'متوسّط الوقت:',avgM:'متوسّط الأخطاء:',
+ tEntryT:'🧑‍🏫 دخول المعلّمين',tEntryN:'افتحوا صفًّا واحصلوا على رمز. يدخل الطلّاب بالرمز من الهاتف، وتتابعون مباشرة مَن في أيّ محطّة، والأوقات والتقارير والمشاعر.',
+ newClass:'➕ صفّ جديد',clName:'اسم الصفّ',clNameP:'التاسع 2 – ابن خلدون',tName:'اسم المعلّم/ة',tNameP:'اسمك',pinL:'رمز سرّيّ للمعلّم (4 أرقام)',openNew:'فتح الصفّ',
+ oldClass:'📂 صفّ موجود',clCode:'رمز الصفّ',pinL2:'الرمز السرّيّ',toBoard:'الدخول إلى اللوحة',myClasses:'صفوفي في هذا الجهاز:',
+ needCl:'اكتبوا اسم الصفّ واسم المعلّم.',needPin:'الرمز السرّيّ يجب أن يكون 4 أرقام على الأقلّ.',creating:'جارٍ إنشاء الصفّ…',serverErr:'لم نستطع الاتّصال بالخادم. تأكّدوا أنّ الموقع مفتوح من رابط GitHub وأنّ هناك إنترنت.',
+ needCode:'اكتبوا رمز الصفّ والرمز السرّيّ.',checking:'جارٍ الفحص…',noSuch:'لا يوجد صفّ بهذا الرمز.',badPin:'الرمز السرّيّ غير صحيح.',serverErr2:'لم نستطع الاتّصال بالخادم.',
+ teacherL:'المعلّم/ة: ',dJoin:'يدخل الطلّاب إلى الموقع ويكتبون الرمز',copy:'📋 نسخ',copied:'✔ تمّ نسخ الرابط',liveUpd:'تحديث مباشر · {t}',noConn:'⚠️ لا يوجد اتّصال – نحاول مجدّدًا…',
+ tabLive:'📡 متابعة مباشرة',tabExps:'🧪 التجارب في الصفّ',allRooms:'كلّ الغرف',csv:'⬇️ تصدير إلى Excel (CSV)',clearCl:'🗑️ مسح النتائج',clearClSure:'اضغطوا مرّة أخرى – ستُحذف كلّ النتائج',
+ rowHint:'اضغطوا على سطر لرؤية فرضيّة الطالب ومشاهدته واستنتاجه.',noStud:'لا يوجد طلّاب بعد. اعرضوا الرمز وابدأوا! 🚀',inactive:'غير نشِط',
+ dHyp:'الفرضيّة:',dObs:'المشاهدة:',dCon:'الاستنتاج:',
+ w1:'🛰️ مركز التحكّم',w2:'👨‍🍳 مطبخ العلوم',w3:'🚪 باب المختبر',w5:'🎉 هرب/ت',w6:'⏰ انتهى الوقت',
+ expsT:'أيّ غرف مفتوحة للصفّ؟',myExp:'· تجربتي',del:'🗑️ حذف',delSure:'اضغطوا مرّة أخرى للحذف',newExp:'➕ تجربة جديدة خاصّة بي',saveFail:'فشل الحفظ.',
+ csvH:['الاسم','الغرفة','الفريق','الأقفال','هرب/ت','الوقت (ثوانٍ)','الأخطاء','النجوم','الشعور','الفرضيّة','المشاهدة','الاستنتاج','البداية'],yes:'نعم',no:'لا',csvFile:'مختبر-اللغة',
+ bT:'✍️ تجربة جديدة خاصّة بي',bN:'اكتبوا التجربة بعبريّة بسيطة، وسيبني منها النظام غرفة هروب للفريقين. فريق «جهاز الترجمة» يحصل على قراءة صوتيّة وترجمة إلى العربيّة وبدايات جمل. «رسالة البروفيسور» بالعبريّة الأكاديميّة يمكن كتابتها بأنفسكم، وإذا تُركت فارغة يصوغها النظام.',
+ bF1:'🏷️ تفاصيل الغرفة',bName:'اسم التجربة (بالعبريّة)',bAr:'الاسم بالعربيّة',bIcon:'رمز',bStoryAr:'جملة افتتاحيّة للقصّة بالعربيّة (اختياريّ)',bStory:'الجملة بالعبريّة (اختياريّ)',
+ bF2:'🛰️ المحطّة 1 – فرضيّة',bQ:'سؤال الفرضيّة (بعبريّة بسيطة)',bQar:'السؤال بالعربيّة (اختياريّ)',bO1:'إجابة 1',bO2:'إجابة 2',bO3:'إجابة 3',bA1:'📜 رسالة البروفيسور للمحطّة 1 (اختياريّ)',
+ bF3:'👨‍🍳 المحطّة 2 – تنفيذ (3 مواد بالترتيب)',bMat:'المادّة {n} (عبريّة)',bMatAr:'بالعربيّة',bMatT:'تعليمة بسيطة (عبريّة)',bTraps:'مادّتان «مصيدة» لا حاجة إليهما',bTrapP:'مادّة مصيدة',
+ bFx:'ماذا يحدث في الكأس في النهاية؟',fxFoam:'🌋 رغوة وفقاعات',fxColor:'🎨 تغيّر اللون',fxSwirl:'🌈 ألوان تدور',fxSparkle:'✨ بريق',bC1:'لون السائل',bC2:'اللون في النهاية',bA2:'📜 رسالة البروفيسور للمحطّة 2 (اختياريّ)',
+ bF4:'🚪 المحطّة 3 – مشاهدة واستنتاج',bOk:'المشاهدة الصحيحة (عبريّة)',bNo1:'مشاهدة خاطئة 1',bNo2:'مشاهدة خاطئة 2',bBank:'كلمات لبنك الكلمات (عبريّة، مفصولة بفاصلة)',bSciAr:'الشرح العلميّ بالعربيّة',bSci:'الشرح العلميّ بالعبريّة',bA3:'📜 رسالة البروفيسور للمحطّة 3 (اختياريّ)',
+ bSave:'💾 حفظ التجربة للصفّ',bTry:'👀 تجربتها بنفسي',bNeed:'املأوا على الأقلّ: اسم التجربة، سؤال الفرضيّة، 3 مواد والمشاهدة الصحيحة.',bNeedCl:'يجب الدخول إلى لوحة صفّ لحفظ التجربة.',bFail:'فشل الحفظ. تأكّدوا من الاتّصال.',
+ syncOk:'☁️ الصفّ {c}',syncErr:'⚠️ غير متّصل',tester:'تجربة',
+ foot:'تطوير وإتاحة رقميّة: ميس عودة · مرشدة في لواءَي الشمال وحيفا · © جميع الحقوق محفوظة'},
+he:{brand:'מעבדת השפה',brandSub:'חדר בריחה מדעי · מדע בעברית בלי מחסומים',back:'חזרה',home:'דף ראשי',homeConfirm:'לחצו שוב ליציאה מהמשחק',langBtn:'العربيّة',
+ heroT:'🔐 הפרופסור נעל את המעבדה!',heroP:'פרופסור מפוזר יצא לחופשה ושכח אתכם בפנים. בכל חדר במעבדה מחכה <b>ניסוי מדעי</b> אחר, ועל כל דלת יש <b>3 מנעולים</b>. בצעו את הניסוי, פתחו את המנעולים – וברחו!',heroP2:'البروفيسور أقفل المختبر! نفّذوا التجربة، افتحوا الأقفال واهربوا.',
+ stuT:'🎒 כניסת תלמידים',codeL:'קוד כיתה (מהמורה)',nameL:'מה השם שלך?',nameP:'השם שלי',enter:'כניסה למעבדה ←',connecting:'מתחבר…',noCode:'אין קוד כיתה? אפשר להשאיר ריק ולשחק בלי מעקב של המורה.',
+ howT:'📌 מה עליכם לעשות?',howL:'<li>כתבו את קוד הכיתה ואת השם שלכם.</li><li>בחרו חדר (ניסוי) ואת הצוות שקיבלתם מהמורה.</li><li>בכל תחנה: קראו את ההוראות, בצעו את המשימה ופתחו מנעול 🔓</li><li>פתחתם 3 מנעולים? ברחתם! 🎉</li>',
+ tEntry:'🧑‍🏫 כניסת מורים',boardLink:'🏆 לוח התוצאות במכשיר הזה',
+ nameReq:'כתבו את השם שלכם לפני שמתחילים.',noClass:'לא מצאנו כיתה עם הקוד הזה. בדקו עם המורה.',noServer:'אין חיבור לשרת הכיתה כרגע. אפשר למחוק את הקוד ולשחק בלי מעקב.',
+ roomsT:'🚪 בחרו חדר במעבדה',roomsHi:'שלום {n}! כל חדר הוא ניסוי אחר.',noRooms:'המורה עוד לא פתח חדרים.',
+ teamDefault:'בצעו את הניסוי ופתחו את 3 המנעולים',threeSt:'יש לכם 3 תחנות.',st1:'מרכז הבקרה',st1s:'משערים',st2:'מטבח המדע',st2s:'מבצעים את הניסוי',st3:'דלת המעבדה',st3s:'מסיקים מסקנה',
+ whichTeam:'באיזה צוות אתם?',teamA:'צוות "מכתב הפרופסור"',pageA:'הדף הלבן',teamB:'צוות "מכשיר התרגום"',pageB:'הדף הירוק',teamAs:'📜 מכתב',teamBs:'📟 מכשיר',
+ stTag:'תחנה {i} מתוך 3',s1T:'🛰️ מרכז הבקרה',s1A:'הודעה התקבלה ממרכז הבקרה. בצעו את ההוראות כדי לפתוח את המנעול הראשון.',s1B:'הודעה התקבלה ממרכז הבקרה. מכשיר התרגום עוזר לכם.',letter:'📜 מכתב הפרופסור',gadget:'📟 מכשיר התרגום · 1/3',listen:'🔊 הקשבה',
+ e1A:'כתבו השערה לפני שממשיכים.',e1B:'בחרו השערה לפני שממשיכים.',go1:'פתיחת מנעול 1 🔓',launchTo:'🛰️ שיגור למטבח המדע…',launch:'שיגור!',
+ s2T:'👨‍🍳 מטבח המדע',s2I:'השף-מדען מחכה! לחצו על החומרים הנכונים, בסדר הנכון. השף נותן כוכבים ⭐',chef:'השף:',okNext:'👍 מצוין! עכשיו שלב {n}.',wrongB:'🙅 לא זה. הקשיבו לשלב {n} 🔊',wrongA:'❌ שגוי',go2:'לדלת המעבדה ←',waitH:'⏳ עוברות כמה שעות…',expDone:'✨ הניסוי הצליח!',
+ s3T:'🚪 דלת המעבדה · המנעול האחרון',repCard:'✍️ דוח המעבדה',repHint:'השלימו את המשפטים. לחיצה על מילה מוסיפה אותה למשפט שבו נמצא הסמן.',lookAgain:'הסתכלו שוב 👀',correct:'נכון!',
+ e3A:'ענו על שתי השאלות לפני שפותחים את הדלת.',e3obs:'בחרו מה ראיתם.',e3fill:'השלימו את כל המשפטים.',go3:'פתיחת המנעול האחרון 🔓',
+ win:'🎉 ברחתם מהמעבדה!',lose:'⏰ הזמן נגמר… הדלת נשארה נעולה',locksK:'🔓 {n} / 3 מנעולים',
+ almostT:'📌 כמעט סיימתם!',almostL:'<li>בחרו איך הרגשתם במהלך המשימה.</li><li>לחצו "מה היה אצל הצוות השני?" וגלו מה קיבלו האחרים.</li><li>הורידו תעודה, ולחצו "משתתף/ת הבא/ה" או "חדר נוסף".</li>',
+ repT:'📝 דוח המעבדה שלך',sciT:'🔬 מה קרה בניסוי?',feelQ:'איך הרגשת במהלך המשימה?',peekB:'👀 מה היה אצל הצוות השני?',certB:'🎖️ הורדת תעודה',roomB:'🚪 חדר נוסף',nextB:'משתתף/ת הבא/ה ←',
+ peekBT:'📟 כך נראה אצל צוות "מכשיר התרגום":',peekAT:'📜 כך נראה אצל צוות "מכתב הפרופסור":',peekB1:'שאלה קצרה: "{q}" + 🔊 הקראה + תרגום לערבית + {n} תשובות לבחירה.',peekB2:'כל חומר על המדף כתוב גם בערבית, וכל שלב מוקרא.',peekB3:'בחירת תצפית, פתיחי משפטים מוכנים ובנק מילים.',peekBn:'⏱️ בלי הגבלת זמן',peekAn:'⏱️ 5 דקות · בלי הקראה · בלי תרגום · בלי פתיחי משפטים',peekEnd:'💡 אותו ניסוי. אותו מדע. ההבדל היחיד: השפה.',
+ certWin:'תעודת מדען/ית מצטיין/ת',certTry:'תעודת מדען/ית אמיץ/ה',certTo:'מוענקת ל',certOk:'על בריחה מוצלחת מהחדר: ',certPart:'על השתתפות בחדר: ',certT:'זמן',certL:'מנעולים',certS:'כוכבים',certFile:'תעודה',
+ boardT:'🏆 לוח התוצאות במכשיר הזה',boardN:'כל מי ששיחק במכשיר הזה. למעקב אחרי כל הכיתה בכל המכשירים – "כניסת מורים".',
+ hNo:'#',hName:'שם',hRoom:'חדר',hTeam:'צוות',hLocks:'מנעולים',hTime:'זמן',hFeel:'תחושה',hWhere:'איפה?',hMist:'טעויות',noRes:'עדיין אין תוצאות',clear:'ניקוי הלוח',clearSure:'לחצו שוב לאישור המחיקה',
+ escaped:'ברחו:',of:'מתוך',avgT:'זמן ממוצע:',avgM:'טעויות בממוצע:',
+ tEntryT:'🧑‍🏫 כניסת מורים',tEntryN:'פתחו כיתה וקבלו קוד. התלמידים נכנסים עם הקוד מהטלפון, ואתם רואים בזמן אמת מי באיזו תחנה, זמנים, דוחות ותחושות.',
+ newClass:'➕ כיתה חדשה',clName:'שם הכיתה',clNameP:'ט׳2 – אבן ח׳לדון',tName:'שם המורה',tNameP:'השם שלך',pinL:'קוד סודי למורה (4 ספרות)',openNew:'פתיחת כיתה',
+ oldClass:'📂 כיתה קיימת',clCode:'קוד הכיתה',pinL2:'הקוד הסודי',toBoard:'כניסה ללוח',myClasses:'הכיתות שלי במכשיר הזה:',
+ needCl:'כתבו שם כיתה ושם מורה.',needPin:'הקוד הסודי צריך להיות 4 ספרות לפחות.',creating:'יוצר כיתה…',serverErr:'לא הצלחנו להתחבר לשרת. ודאו שהאתר פתוח מהקישור ב-GitHub ושיש אינטרנט.',
+ needCode:'כתבו קוד כיתה וקוד סודי.',checking:'בודק…',noSuch:'לא נמצאה כיתה עם הקוד הזה.',badPin:'הקוד הסודי לא נכון.',serverErr2:'לא הצלחנו להתחבר לשרת.',
+ teacherL:'מורה: ',dJoin:'התלמידים נכנסים לאתר וכותבים את הקוד',copy:'📋 העתקה',copied:'✔ הקישור הועתק',liveUpd:'מתעדכן בזמן אמת · {t}',noConn:'⚠️ אין חיבור – מנסה שוב…',
+ tabLive:'📡 מעקב חי',tabExps:'🧪 ניסויים בכיתה',allRooms:'כל החדרים',csv:'⬇️ ייצוא לאקסל (CSV)',clearCl:'🗑️ ניקוי תוצאות',clearClSure:'לחצו שוב – כל התוצאות יימחקו',
+ rowHint:'לחצו על שורה כדי לראות את ההשערה, התצפית והמסקנה של התלמיד.',noStud:'עדיין אין תלמידים. הקרינו את הקוד והתחילו! 🚀',inactive:'לא פעיל',
+ dHyp:'השערה:',dObs:'תצפית:',dCon:'מסקנה:',
+ w1:'🛰️ מרכז הבקרה',w2:'👨‍🍳 מטבח המדע',w3:'🚪 דלת המעבדה',w5:'🎉 ברח/ה',w6:'⏰ נגמר הזמן',
+ expsT:'אילו חדרים פתוחים לכיתה?',myExp:'· ניסוי שלי',del:'🗑️ מחיקה',delSure:'לחצו שוב למחיקה',newExp:'➕ ניסוי חדש משלי',saveFail:'השמירה נכשלה.',
+ csvH:['שם','חדר','צוות','מנעולים','ברח/ה','זמן (שניות)','טעויות','כוכבים','תחושה','השערה','תצפית','מסקנה','התחלה'],yes:'כן',no:'לא',csvFile:'מעבדת-השפה',
+ bT:'✍️ ניסוי חדש משלי',bN:'כתבו את הניסוי בעברית פשוטה, והמערכת תבנה ממנו חדר בריחה לשני הצוותים. בצוות "מכשיר התרגום" יופיעו הקראה, תרגום לערבית ופתיחי משפטים. את "מכתב הפרופסור" בעברית אקדמית אפשר לכתוב בעצמכם, ואם תשאירו ריק – המערכת תנסח אותו.',
+ bF1:'🏷️ פרטי החדר',bName:'שם הניסוי (עברית)',bAr:'השם בערבית',bIcon:'סמל',bStoryAr:'משפט פתיחה לסיפור בערבית (לא חובה)',bStory:'המשפט בעברית (לא חובה)',
+ bF2:'🛰️ תחנה 1 – השערה',bQ:'שאלת ההשערה (בעברית פשוטה)',bQar:'השאלה בערבית (לא חובה)',bO1:'תשובה 1',bO2:'תשובה 2',bO3:'תשובה 3',bA1:'📜 מכתב הפרופסור לתחנה 1 (לא חובה)',
+ bF3:'👨‍🍳 תחנה 2 – ביצוע (3 חומרים, לפי הסדר)',bMat:'חומר {n} (עברית)',bMatAr:'בערבית',bMatT:'הוראה פשוטה (עברית)',bTraps:'2 חומרים "מלכודת" שלא צריך',bTrapP:'חומר מלכודת',
+ bFx:'מה קורה בכוס בסוף?',fxFoam:'🌋 קצף ובועות',fxColor:'🎨 שינוי צבע',fxSwirl:'🌈 צבעים מסתחררים',fxSparkle:'✨ ניצוצות',bC1:'צבע הנוזל',bC2:'צבע בסוף',bA2:'📜 מכתב הפרופסור לתחנה 2 (לא חובה)',
+ bF4:'🚪 תחנה 3 – תצפית ומסקנה',bOk:'התצפית הנכונה (עברית)',bNo1:'תצפית שגויה 1',bNo2:'תצפית שגויה 2',bBank:'מילים לבנק המילים (עברית, מופרדות בפסיק)',bSciAr:'ההסבר המדעי בערבית',bSci:'ההסבר המדעי בעברית',bA3:'📜 מכתב הפרופסור לתחנה 3 (לא חובה)',
+ bSave:'💾 שמירת הניסוי לכיתה',bTry:'👀 לנסות בעצמי',bNeed:'מלאו לפחות: שם הניסוי, שאלת ההשערה, 3 חומרים ותצפית נכונה.',bNeedCl:'צריך להיכנס ללוח של כיתה כדי לשמור.',bFail:'השמירה נכשלה. בדקו את החיבור.',
+ syncOk:'☁️ כיתה {c}',syncErr:'⚠️ לא מחובר',tester:'בדיקה',
+ foot:'פיתוח והנגשה מתוקשבים: מייס עודה · מדריכה במחוז הצפון וחיפה · © כל הזכויות שמורות'}};
+var FEELS=[['😣','תסכול','إحباط'],['😕','בלבול','ارتباك'],['😬','לחץ','ضغط'],['🙂','ביטחון','ثقة'],['🤩','הצלחה','نجاح']];
+var LANG=(function(){try{return localStorage.getItem('maabada_lang')||'ar'}catch(e){return 'ar'}})();
+function t(k,v){var s=(I18N[LANG]&&I18N[LANG][k]);if(s==null)s=I18N.ar[k];if(s==null)return k;if(v&&typeof s==='string')Object.keys(v).forEach(function(x){s=s.split('{'+x+'}').join(v[x])});return s}
+function feelLabel(he){var f=FEELS.filter(function(x){return x[1]===he})[0];return f?(LANG==='ar'?f[2]:f[1]):(he||'')}
+
+/* =========================================================
+   EXPERIMENTS  (task content in Hebrew; stories/feedback/science also in Arabic)
    ========================================================= */
 var A3STD='יש לתעד את התגובה המתרחשת תוך התייחסות לשינויים הנצפים במערכת, ולהסיק מסקנה בהתבסס על התצפית תוך בחינת תקפות ההשערה.';
 var EXPS=[
-{id:'volcano',icon:'🌋',name:'הר הגעש',ar:'البركان',story:'הפעילו את הר הגעש הסודי של הפרופסור',
+{id:'volcano',icon:'🌋',name:'הר הגעש',ar:'البركان',story:'הפעילו את הר הגעש הסודי של הפרופסור',storyAr:'شغّلوا البركان السرّيّ للبروفيسور',
  hypQ:'מה יקרה כשנערבב חומץ וסודה לשתייה?',hypAr:'ماذا سيحدث عندما نخلط الخلّ مع الصودا؟',hypOpts:['בועות וקצף','לא יקרה כלום','הצבע ייעלם'],
  words1:[['הַשְׁעָרָה','فرضيّة'],['חֹמֶץ','خلّ'],['סוֹדָה לִשְׁתִיָּה','بيكربونات الصوديوم']],
  a1:'בטרם ביצוע הניסוי יש לנסח השערה מנומקת בנוגע לתוצאות הצפויות מהוספת נתרן ביקרבונט לתמיסה של חומצה אצטית מהולה, תוך התייחסות לשינויים הצפויים במערכת.',
  steps:[{he:'חומץ',ar:'خلّ',ic:'🧴',t:'מוזגים חומץ לכוס.',w:'לִמְזֹג = يسكب',fx:{h:45,c:'#eef6ff'}},{he:'צבע מאכל',ar:'لون طعام',ic:'🎨',t:'מוסיפים צבע מאכל.',w:'לְהוֹסִיף = يضيف',fx:{c:'#ff8fa3'}},{he:'סודה לשתייה',ar:'بيكربونات الصوديوم',ic:'🥄',t:'מוסיפים סודה לשתייה.',w:'כַּף = ملعقة',fx:{erupt:1}}],
  extra:[{he:'מלח',ar:'ملح',ic:'🧂'},{he:'שמן',ar:'زيت',ic:'🫒'}],
  a2:'יש למזוג לכלי כ־50 מ״ל חומצה אצטית מהולה ולהוסיף מספר טיפות של צבע מאכל. לאחר מכן יש להוסיף בזהירות כף של נתרן ביקרבונט. יש להימנע מהוספת חומרים שאינם נדרשים לתגובה.',
- done2:'🌋 הר הגעש התפרץ!',obsQ:'מה ראיתם בכוס?',obsOk:'יש בועות וקצף',obsNo:['אין שינוי','הנוזל קפא'],obsFb:'נכון! נוצרו בועות של גז.',a3:A3STD,
+ done2:'🌋 הר הגעש התפרץ!',done2Ar:'🌋 انفجر البركان!',obsQ:'מה ראיתם בכוס?',obsOk:'יש בועות וקצף',obsNo:['אין שינוי','הנוזל קפא'],obsFb:'נכון! נוצרו בועות של גז.',obsFbAr:'صحيح! تكوّنت فقاعات غاز.',a3:A3STD,
  bank:['בועות','גז','קצף','חומצה','בסיס','תגובה כימית','נוצר','נוצרו','פחמן דו־חמצני','כשמערבבים'],
- sci:'חומץ הוא <b>חומצה</b> (<span class="ar">حمض</span>), וסודה לשתייה היא <b>בסיס</b> (<span class="ar">قاعدة</span>). כשהם נפגשים מתרחשת <b>תגובה כימית</b>, ונוצר <b>גז פחמן דו־חמצני</b> (<span class="ar">ثاني أكسيد الكربون</span>). הגז יוצר את הבועות ואת הקצף.'},
-{id:'milk',icon:'🌈',name:'חלב הקשת',ar:'حليب قوس قزح',story:'צרו קשת צבעים בצלחת החלב של השף',
+ sci:'חומץ הוא <b>חומצה</b>, וסודה לשתייה היא <b>בסיס</b>. כשהם נפגשים מתרחשת <b>תגובה כימית</b>, ונוצר <b>גז פחמן דו־חמצני</b>. הגז יוצר את הבועות ואת הקצף.',
+ sciAr:'الخلّ <b>حمض</b> (חומצה)، والصودا <b>قاعدة</b> (בסיס). عندما يلتقيان يحدث <b>تفاعل كيميائيّ</b> (תגובה כימית) ويتكوّن <b>غاز ثاني أكسيد الكربون</b> (פחמן דו־חמצני). الغاز يصنع الفقاعات والرغوة.'},
+{id:'milk',icon:'🌈',name:'חלב הקשת',ar:'حليب قوس قزح',story:'צרו קשת צבעים בצלחת החלב של השף',storyAr:'اصنعوا قوس قزح في صحن حليب الشيف',
  hypQ:'מה יקרה לצבעים בחלב כשנוסיף סבון כלים?',hypAr:'ماذا سيحدث للألوان في الحليب عندما نضيف صابون الجلي؟',hypOpts:['הצבעים יזוזו ויתערבבו','לא יקרה כלום','החלב יהפוך לשקוף'],
  words1:[['חָלָב','حليب'],['סַבּוֹן כֵּלִים','صابون جلي'],['צֶבַע','لون']],
  a1:'בטרם ביצוע הניסוי יש לנסח השערה מנומקת בנוגע להשפעת חומר פעיל שטח (דטרגנט) על פיזור צבעי מאכל על פני חלב מלא, תוך התייחסות למתח הפנים של הנוזל.',
  steps:[{he:'חלב',ar:'حليب',ic:'🥛',t:'מוזגים חלב לצלחת.',w:'חָלָב = حليب',fx:{h:40,c:'#fffaf0'}},{he:'צבע מאכל',ar:'لون طعام',ic:'🎨',t:'מטפטפים כמה טיפות צבע.',w:'טִפָּה = قطرة',fx:{dots:1}},{he:'סבון כלים',ar:'صابون جلي',ic:'🧼',t:'נוגעים בחלב עם סבון כלים.',w:'לָגַעַת = يلمس',fx:{swirl:1}}],
  extra:[{he:'סוכר',ar:'سكّر',ic:'🍬'},{he:'מיץ לימון',ar:'عصير ليمون',ic:'🍋'}],
  a2:'יש למזוג חלב מלא לצלחת שטוחה בשכבה דקה, לטפטף במרכזה מספר טיפות של צבעי מאכל שונים, ולאחר מכן לגעת בפני השטח באמצעות מקלון ספוג בדטרגנט. יש להימנע מהוספת חומרים שאינם נדרשים.',
- done2:'🌈 הצבעים התפוצצו לקשת!',obsQ:'מה ראיתם בצלחת?',obsOk:'הצבעים זזו והתערבבו',obsNo:['הצבעים נעלמו','החלב רתח'],obsFb:'נכון! הסבון הזיז את הצבעים.',a3:A3STD,
+ done2:'🌈 הצבעים התפוצצו לקשת!',done2Ar:'🌈 انفجرت الألوان قوسَ قزح!',obsQ:'מה ראיתם בצלחת?',obsOk:'הצבעים זזו והתערבבו',obsNo:['הצבעים נעלמו','החלב רתח'],obsFb:'נכון! הסבון הזיז את הצבעים.',obsFbAr:'صحيح! الصابون حرّك الألوان.',a3:A3STD,
  bank:['צבעים','זזו','סבון','שומן','חלב','התערבבו','מתח פנים','כשמוסיפים','בורחים'],
- sci:'בחלב יש <b>שומן</b> (<span class="ar">دهون</span>). <b>סבון הכלים</b> (<span class="ar">صابون</span>) מפרק את השומן ומשנה את <b>מתח הפנים</b> של החלב. לכן הצבעים "בורחים" ונעים בצלחת.'},
-{id:'egg',icon:'🥚',name:'הביצה הצפה',ar:'البيضة العائمة',story:'הצילו את הביצה הטובעת של השף',
+ sci:'בחלב יש <b>שומן</b>. <b>סבון הכלים</b> מפרק את השומן ומשנה את <b>מתח הפנים</b> של החלב. לכן הצבעים "בורחים" ונעים בצלחת.',
+ sciAr:'في الحليب <b>دهون</b> (שומן). <b>صابون الجلي</b> (סבון כלים) يفكّك الدهون ويغيّر <b>التوتّر السطحيّ</b> (מתח פנים) للحليب، لذلك «تهرب» الألوان وتتحرّك في الصحن.'},
+{id:'egg',icon:'🥚',name:'הביצה הצפה',ar:'البيضة العائمة',story:'הצילו את הביצה הטובעת של השף',storyAr:'أنقذوا بيضة الشيف الغارقة',
  hypQ:'מה יקרה לביצה במים כשנוסיף הרבה מלח?',hypAr:'ماذا سيحدث للبيضة في الماء عندما نضيف الكثير من الملح؟',hypOpts:['הביצה תצוף','הביצה תישאר למטה','הביצה תישבר'],
  words1:[['בֵּיצָה','بيضة'],['מֶלַח','ملح'],['לָצוּף','يطفو']],
  a1:'בטרם ביצוע הניסוי יש לנסח השערה מנומקת בנוגע להשפעת הגדלת ריכוז הנתרן הכלורי בתמיסה מימית על ציפתו של גוף שצפיפותו גבוהה מזו של מים.',
  steps:[{he:'מים',ar:'ماء',ic:'💧',t:'ממלאים כוס במים.',w:'מַיִם = ماء',fx:{h:75,c:'#dff1ff'}},{he:'ביצה',ar:'بيضة',ic:'🥚',t:'מכניסים ביצה – היא שוקעת.',w:'לִשְׁקֹעַ = يغرق',fx:{egg:'sink'}},{he:'מלח',ar:'ملح',ic:'🧂',t:'מוסיפים הרבה מלח ומערבבים.',w:'לְעַרְבֵּב = يخلط',fx:{egg:'float',c:'#eef8ff'}}],
  extra:[{he:'שמן',ar:'زيت',ic:'🫒'},{he:'צבע מאכל',ar:'لون طعام',ic:'🎨'}],
  a2:'יש למלא כלי במים, להחדיר לתוכו ביצה טרייה ולתעד את מיקומה. לאחר מכן יש להמיס בתמיסה כמות ניכרת של נתרן כלורי תוך ערבוב מתמיד. יש להימנע מהוספת חומרים שאינם נדרשים.',
- done2:'🥚 הביצה צפה למעלה!',obsQ:'מה קרה לביצה?',obsOk:'הביצה עלתה וצפה',obsNo:['הביצה נעלמה','הביצה נשארה למטה'],obsFb:'נכון! הביצה צפה במים מלוחים.',a3:A3STD,
+ done2:'🥚 הביצה צפה למעלה!',done2Ar:'🥚 طفت البيضة إلى الأعلى!',obsQ:'מה קרה לביצה?',obsOk:'הביצה עלתה וצפה',obsNo:['הביצה נעלמה','הביצה נשארה למטה'],obsFb:'נכון! הביצה צפה במים מלוחים.',obsFbAr:'صحيح! البيضة تطفو في الماء المالح.',a3:A3STD,
  bank:['ביצה','צפה','שקעה','מלח','מים','כבדים יותר','צפיפות','כשמוסיפים','עלתה'],
- sci:'כשמוסיפים <b>מלח</b> (<span class="ar">ملح</span>) למים, המים נעשים "כבדים" יותר – יש להם <b>צפיפות</b> (<span class="ar">كثافة</span>) גבוהה יותר. כשצפיפות המים גדולה מצפיפות הביצה, הביצה <b>צפה</b>.'},
-{id:'cabbage',icon:'🥬',name:'כרוב סגול קוסם',ar:'الملفوف الأحمر السحريّ',story:'גלו את שיקוי הקסמים שמחליף צבעים',
+ sci:'כשמוסיפים <b>מלח</b> למים, המים נעשים "כבדים" יותר – יש להם <b>צפיפות</b> גבוהה יותר. כשצפיפות המים גדולה מצפיפות הביצה, הביצה <b>צפה</b>.',
+ sciAr:'عندما نضيف <b>الملح</b> (מלח) إلى الماء يصبح الماء «أثقل» – أي أنّ <b>كثافته</b> (צפיפות) أكبر. عندما تصبح كثافة الماء أكبر من كثافة البيضة، <b>تطفو</b> البيضة (צפה).'},
+{id:'cabbage',icon:'🥬',name:'כרוב סגול קוסם',ar:'الملفوف الأحمر السحريّ',story:'גלו את שיקוי הקסמים שמחליף צבעים',storyAr:'اكتشفوا الشراب السحريّ الذي يغيّر ألوانه',
  hypQ:'מה יקרה לצבע של מיץ כרוב סגול כשנוסיף חומץ?',hypAr:'ماذا سيحدث للون عصير الملفوف عندما نضيف الخلّ؟',hypOpts:['הצבע ישתנה','הצבע לא ישתנה','המיץ ייעלם'],
  words1:[['כְּרוּב סָגֹל','ملفوف أحمر'],['צֶבַע','لون'],['לְהִשְׁתַּנּוֹת','يتغيّر']],
  a1:'בטרם ביצוע הניסוי יש לנסח השערה מנומקת בנוגע לשינויים הצפויים בגוון של תמצית כרוב סגול, המשמשת כאינדיקטור טבעי, בעקבות הוספת חומצה ובסיס.',
  steps:[{he:'מיץ כרוב סגול',ar:'عصير ملفوف',ic:'🥬',t:'מוזגים מיץ כרוב סגול לכוס.',w:'מִיץ = عصير',fx:{h:55,c:'#6b3fa0'}},{he:'חומץ',ar:'خلّ',ic:'🧴',t:'מוסיפים חומץ – הצבע משתנה!',w:'חֹמֶץ = خلّ',fx:{c:'#e0559a'}},{he:'סודה לשתייה',ar:'بيكربونات الصوديوم',ic:'🥄',t:'מוסיפים סודה לשתייה.',w:'בָּסִיס = قاعدة',fx:{c:'#2f9e8f',bub:1}}],
  extra:[{he:'מלח',ar:'ملح',ic:'🧂'},{he:'שמן',ar:'زيت',ic:'🫒'}],
  a2:'יש למזוג לכלי תמצית של כרוב סגול, להוסיף לה חומצה אצטית מהולה ולתעד את השינוי בגוון. לאחר מכן יש להוסיף נתרן ביקרבונט ולתעד שוב. יש להימנע מהוספת חומרים שאינם נדרשים.',
- done2:'🪄 השיקוי החליף צבעים!',obsQ:'מה קרה לצבע?',obsOk:'הצבע השתנה לוורוד ואז לירוק-כחול',obsNo:['הצבע נשאר סגול','המיץ נהיה שקוף'],obsFb:'נכון! הצבע משתנה בחומצה ובבסיס.',a3:A3STD,
+ done2:'🪄 השיקוי החליף צבעים!',done2Ar:'🪄 الشراب غيّر ألوانه!',obsQ:'מה קרה לצבע?',obsOk:'הצבע השתנה לוורוד ואז לירוק-כחול',obsNo:['הצבע נשאר סגול','המיץ נהיה שקוף'],obsFb:'נכון! הצבע משתנה בחומצה ובבסיס.',obsFbAr:'صحيح! اللون يتغيّر في الحمض وفي القاعدة.',a3:A3STD,
  bank:['צבע','ורוד','ירוק','חומצה','בסיס','משתנה','אינדיקטור','כשמוסיפים','חומץ'],
- sci:'במיץ <b>כרוב סגול</b> יש חומר שמשנה צבע. ב<b>חומצה</b> (<span class="ar">حمض</span>), כמו חומץ, הוא נהיה <b>ורוד</b>. ב<b>בסיס</b> (<span class="ar">قاعدة</span>), כמו סודה, הוא נהיה <b>ירוק-כחול</b>. חומר כזה נקרא <b>אינדיקטור</b> (<span class="ar">كاشف</span>).'},
-{id:'flower',icon:'🌼',name:'הפרח שותה',ar:'الزهرة العطشى',story:'גלו איך הפרח הלבן של הפרופסור החליף צבע',
+ sci:'במיץ <b>כרוב סגול</b> יש חומר שמשנה צבע. ב<b>חומצה</b>, כמו חומץ, הוא נהיה <b>ורוד</b>. ב<b>בסיס</b>, כמו סודה, הוא נהיה <b>ירוק-כחול</b>. חומר כזה נקרא <b>אינדיקטור</b>.',
+ sciAr:'في عصير <b>الملفوف الأحمر</b> مادّة تغيّر لونها. في <b>الحمض</b> (חומצה) مثل الخلّ تصبح <b>ورديّة</b>، وفي <b>القاعدة</b> (בסיס) مثل الصودا تصبح <b>خضراء-زرقاء</b>. هذه المادّة تُسمّى <b>كاشفًا</b> (אינדיקטור).'},
+{id:'flower',icon:'🌼',name:'הפרח שותה',ar:'الزهرة العطشى',story:'גלו איך הפרח הלבן של הפרופסור החליף צבע',storyAr:'اكتشفوا كيف غيّرت زهرة البروفيسور البيضاء لونها',
  hypQ:'מה יקרה לפרח לבן שעומד במים צבועים?',hypAr:'ماذا سيحدث لزهرة بيضاء في ماء ملوّن؟',hypOpts:['הפרח ישנה צבע','הפרח יישאר לבן','הפרח ייבול מיד'],
  words1:[['פֶּרַח','زهرة'],['גִּבְעוֹל','ساق'],['לִשְׁתּוֹת','يشرب']],
  a1:'בטרם ביצוע הניסוי יש לנסח השערה מנומקת בנוגע להשפעת הצבת גבעול של פרח לבן בתמיסה מימית צבועה על גוון עלי הכותרת, תוך התייחסות למנגנון הובלת המים בצמח.',
  steps:[{he:'מים',ar:'ماء',ic:'💧',t:'ממלאים כוס במים.',w:'מַיִם = ماء',fx:{h:50,c:'#dff1ff'}},{he:'צבע מאכל',ar:'لون طعام',ic:'🎨',t:'מוסיפים הרבה צבע כחול.',w:'כָּחֹל = أزرق',fx:{c:'#3a7bd5'}},{he:'פרח לבן',ar:'زهرة بيضاء',ic:'🌼',t:'מכניסים פרח לבן ומחכים.',w:'לְחַכּוֹת = ينتظر',fx:{flower:'#3a7bd5'}}],
  extra:[{he:'מלח',ar:'ملح',ic:'🧂'},{he:'סוכר',ar:'سكّر',ic:'🍬'}],
  a2:'יש למלא כלי במים ולהוסיף כמות ניכרת של צבע מאכל. לאחר מכן יש להציב בתמיסה גבעול של פרח בעל עלי כותרת לבנים ולהמתין מספר שעות. יש להימנע מהוספת חומרים שאינם נדרשים.',
- done2:'🌼 אחרי כמה שעות… הפרח נצבע!',obsQ:'מה קרה לפרח?',obsOk:'עלי הפרח נצבעו בכחול',obsNo:['הפרח נשאר לבן','הפרח נעלם'],obsFb:'נכון! הפרח "שתה" את המים הצבועים.',a3:A3STD,
+ done2:'🌼 אחרי כמה שעות… הפרח נצבע!',done2Ar:'🌼 بعد بضع ساعات… تلوّنت الزهرة!',obsQ:'מה קרה לפרח?',obsOk:'עלי הפרח נצבעו בכחול',obsNo:['הפרח נשאר לבן','הפרח נעלם'],obsFb:'נכון! הפרח "שתה" את המים הצבועים.',obsFbAr:'صحيح! الزهرة «شربت» الماء الملوّن.',a3:A3STD,
  bank:['פרח','שתה','מים','גבעול','צבע','עלו','נצבע','כחול','צינורות'],
- sci:'הצמח <b>שותה</b> מים דרך <b>הגבעול</b> (<span class="ar">ساق</span>) – כמו בקש. המים הצבועים עולים בצינורות דקים עד ל<b>עלי הכותרת</b>, ולכן הפרח מחליף צבע.'}
+ sci:'הצמח <b>שותה</b> מים דרך <b>הגבעול</b> – כמו בקש. המים הצבועים עולים בצינורות דקים עד ל<b>עלי הכותרת</b>, ולכן הפרח מחליף צבע.',
+ sciAr:'النبتة <b>تشرب</b> (שותה) الماء من خلال <b>الساق</b> (גבעול) – مثل الشفّاطة. يصعد الماء الملوّن في أنابيب رفيعة حتى <b>البتلات</b> (עלי כותרת)، ولذلك تغيّر الزهرة لونها.'}
 ];
 
 /* =========================================================
@@ -510,24 +592,44 @@ var EXPS=[
    ========================================================= */
 var $=function(id){return document.getElementById(id)};
 var S={},tick=null,LIMIT=300,KEY='maabada_scores_v3';
-var CL=null;            // joined class {code,name,active,custom}
-var cur='sWelcome',boardFrom='sWelcome';
-function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+var CL=null,cur='sWelcome',boardFrom='sWelcome';
+function esc(x){return String(x==null?'':x).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function fmt(s){s=Math.max(0,Math.floor(s||0));var m=Math.floor(s/60),x=s%60;return (m<10?'0':'')+m+':'+(x<10?'0':'')+x}
 function elapsed(){return Math.floor((Date.now()-S.t0)/1000)}
-function say(t){try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang='he-IL';u.rate=0.85;speechSynthesis.speak(u)}catch(e){}}
+function say(x){try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(x);u.lang='he-IL';u.rate=0.85;speechSynthesis.speak(u)}catch(e){}}
 function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){return null}}
 function rid(n){var a='ABCDEFGHJKMNPQRSTUVWXYZ23456789',s='';for(var i=0;i<n;i++)s+=a[Math.floor(Math.random()*a.length)];return s}
 function allExps(){var a=EXPS.slice();if(CL&&CL.custom)Object.keys(CL.custom).forEach(function(k){a.push(CL.custom[k])});return a}
 function findExp(id){return allExps().filter(function(e){return e.id===id})[0]||(S.preview&&S.preview.id===id?S.preview:null)}
+function expTitle(e){return LANG==='ar'&&e.ar?e.ar:e.name}
+function expStory(e){return (LANG==='ar'?(e.storyAr||e.story):(e.story||e.storyAr))||t('teamDefault')}
+function teamName(x){return x==='A'?'📜 '+t('teamA'):'📟 '+t('teamB')}
 
 /* sound */
 var ac=null,muted=false;
-function tone(f,d,type,v,delay){if(muted)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();var o=ac.createOscillator(),g=ac.createGain();o.type=type||'sine';o.frequency.value=f;var t=ac.currentTime+(delay||0);g.gain.setValueAtTime(v||.12,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+d+.02)}catch(e){}}
+function tone(f,d,type,v,delay){if(muted)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();var o=ac.createOscillator(),g=ac.createGain();o.type=type||'sine';o.frequency.value=f;var tt=ac.currentTime+(delay||0);g.gain.setValueAtTime(v||.12,tt);g.gain.exponentialRampToValueAtTime(.001,tt+d);o.connect(g);g.connect(ac.destination);o.start(tt);o.stop(tt+d+.02)}catch(e){}}
 var sfx={click:function(){tone(620,.07,'sine',.08)},unlock:function(){tone(660,.12,'triangle',.15);tone(990,.25,'triangle',.15,.12)},wrong:function(){tone(170,.3,'sawtooth',.07)},
  pour:function(){for(var i=0;i<5;i++)tone(400-i*30,.09,'sine',.05,i*.06)},bubbles:function(){for(var i=0;i<18;i++)tone(300+Math.random()*600,.07,'sine',.06,i*.07)},
  win:function(){[523,659,784,1047].forEach(function(f,i){tone(f,.3,'triangle',.14,i*.15)})},lose:function(){[392,330,262].forEach(function(f,i){tone(f,.35,'triangle',.12,i*.2)})},beep:function(){tone(880,.12,'square',.06)}};
 $('mute').onclick=function(){muted=!muted;this.textContent=muted?'🔇':'🔊'};
+
+/* =========================================================
+   LANGUAGE
+   ========================================================= */
+function applyLang(){document.documentElement.lang=LANG;document.body.classList.toggle('ar-ui',LANG==='ar');
+ document.querySelectorAll('[data-t]').forEach(function(el){el.innerHTML=t(el.dataset.t)});
+ document.querySelectorAll('[data-tp]').forEach(function(el){el.placeholder=t(el.dataset.tp)});
+ document.title=t('brand')+' – '+(LANG==='ar'?'غرفة هروب علميّة':'חדר בריחה מדעי');
+ $('langBtn').textContent='🌐 '+t('langBtn');resetHome();
+ $('feel').innerHTML=FEELS.map(function(f){return '<button data-f="'+f[1]+'">'+f[0]+'<span>'+(LANG==='ar'?f[2]:f[1])+'</span></button>'}).join('');bindFeel();
+ $('bFx').innerHTML=[['foam','fxFoam'],['color','fxColor'],['swirl','fxSwirl'],['sparkle','fxSparkle']].map(function(o){return '<option value="'+o[0]+'">'+t(o[1])+'</option>'}).join('');
+ buildBuilderRows();
+ $('bHead').innerHTML=['hNo','hName','hRoom','hTeam','hLocks','hTime','','hFeel'].map(function(k){return '<th>'+(k?t(k):'⭐')+'</th>'}).join('');
+ $('dHead').innerHTML=['hName','hRoom','hTeam','hWhere','','hTime','hMist','hFeel'].map(function(k){return '<th>'+(k?t(k):'🔓')+'</th>'}).join('');
+ $('clearBtn').textContent=t('clear');$('dClear').textContent=t('clearCl');
+ if(cur==='sRooms')showRooms();else if(cur==='sTeam'&&S.exp)pickRoom(S.exp.id);else if(cur==='sBoard')showBoard();else if(cur==='sDash'){openDashLabels();renderDash();if(!$('tExps').classList.contains('hidden'))renderExps()}else if(cur==='sTeacher')showTeacher();
+ syncTag('ok')}
+function toggleLang(){LANG=LANG==='ar'?'he':'ar';ls('maabada_lang',LANG);sfx.click();applyLang()}
 
 /* =========================================================
    CLOUD (Firebase Realtime Database over REST)
@@ -539,10 +641,10 @@ var Auth={tok:'',exp:0,
    if(res.ok&&j.id_token){this.tok=j.id_token;this.exp=Date.now()+(+j.expires_in||3600)*1000;ls('maabada_rt',j.refresh_token||rt);return this.tok}}
   res=await fetch('https://identitytoolkit.googleapis.com/v1/accounts:signUp?key='+FB.key,{method:'POST',headers:{'Content-Type':'application/json'},body:'{"returnSecureToken":true}'});j=await res.json().catch(function(){return {}});
   if(!res.ok||!j.idToken)throw new Error('auth');this.tok=j.idToken;this.exp=Date.now()+(+j.expiresIn||3600)*1000;ls('maabada_rt',j.refreshToken);return this.tok}};
-async function api(method,path,body){var t=await Auth.get();var res=await fetch(FB.db+'/'+FB.root+'/'+path+'.json?auth='+encodeURIComponent(t),{method:method,headers:{'Content-Type':'application/json'},body:body===undefined?undefined:JSON.stringify(body)});
+async function api(method,path,body){var tk=await Auth.get();var res=await fetch(FB.db+'/'+FB.root+'/'+path+'.json?auth='+encodeURIComponent(tk),{method:method,headers:{'Content-Type':'application/json'},body:body===undefined?undefined:JSON.stringify(body)});
  if(!res.ok)throw new Error('HTTP '+res.status);return res.json()}
 async function sha(s){try{var b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0')}).join('')}catch(e){return 'p'+s}}
-function syncTag(state){var t=$('syncTag');if(!CL||!/^sS/.test(cur)){t.classList.add('hidden');return}t.classList.remove('hidden');t.textContent=state==='err'?'⚠️ לא מחובר':'☁️ כיתה '+CL.code}
+function syncTag(state){var el=$('syncTag');if(!CL||!/^sS/.test(cur)){el.classList.add('hidden');return}el.classList.remove('hidden');el.textContent=state==='err'?t('syncErr'):t('syncOk',{c:CL.code})}
 function push(fields){if(!CL||!S.pid||S.preview)return;fields.updated=Date.now();api('PATCH','classes/'+CL.code+'/players/'+S.pid,fields).then(function(){syncTag('ok')}).catch(function(){syncTag('err')})}
 
 /* =========================================================
@@ -550,15 +652,16 @@ function push(fields){if(!CL||!S.pid||S.preview)return;fields.updated=Date.now()
    ========================================================= */
 function show(id){cur=id;document.querySelectorAll('.screen').forEach(function(s){s.classList.toggle('on',s.id===id)});window.scrollTo(0,0);
  $('backBtn').classList.toggle('hidden',id==='sWelcome'||id==='sEnd');$('homeBtn').classList.toggle('hidden',id==='sWelcome');resetHome();
- var game=/^sS/.test(id)||id==='sEnd';$('locks').style.visibility=game?'visible':'hidden';if(id!=='sDash')stopPoll();syncTag('ok')}
+ var game=/^sS/.test(id)||id==='sEnd';$('locks').style.visibility=game?'visible':'hidden';$('langBtn').classList.toggle('hidden',/^sS/.test(id));if(id!=='sDash')stopPoll();syncTag('ok')}
 function inGame(){return S.t0&&!S.done&&/^sS/.test(cur)}
 function goBack(){sfx.click();var m={sRooms:'sWelcome',sTeam:'sRooms',sTeacher:'sWelcome',sDash:'sTeacher',sBuilder:'sDash'};
  if(cur==='sBoard'){show(boardFrom);return}if(cur==='sS3'){show('sS2');return}if(cur==='sS2'){show('sS1');return}if(cur==='sS1'){goHome();return}
  if(cur==='sTeam'&&S.preview){S.preview=null;show('sBuilder');return}
- if(cur==='sDash'){T=null}
- if(m[cur]){if(m[cur]==='sDash'&&S.preview){S.preview=null}show(m[cur])}}
-function resetHome(){var h=$('homeBtn');h.classList.remove('confirm');h.innerHTML='🏠 <span class="t">דף ראשי</span>';h.dataset.c=''}
-function goHome(){var h=$('homeBtn');if(inGame()&&h.dataset.c!=='1'){h.dataset.c='1';h.classList.add('confirm');h.innerHTML='🏠 <span class="t">לחצו שוב ליציאה מהמשחק</span>';sfx.wrong();return}
+ if(cur==='sDash')T=null;if(cur==='sTeacher')showTeacherPre=null;
+ if(m[cur]){if(cur==='sDash'){showTeacher();return}show(m[cur])}}
+var showTeacherPre=null;
+function resetHome(){var h=$('homeBtn');h.classList.remove('confirm');h.innerHTML='🏠 <span class="t">'+t('home')+'</span>';h.dataset.c=''}
+function goHome(){var h=$('homeBtn');if(inGame()&&h.dataset.c!=='1'){h.dataset.c='1';h.classList.add('confirm');h.innerHTML='🏠 <span class="t">'+t('homeConfirm')+'</span>';sfx.wrong();return}
  if(S.preview){S.preview=null;clearInterval(tick);$('clock').style.display='none';S={};show('sBuilder');return}restart()}
 function paintLocks(){document.querySelectorAll('.lk').forEach(function(l,i){var o=i<(S.locks||0);l.textContent=o?'🔓':'🔒';l.classList.toggle('open',o)})}
 function unlock(st){S.locks++;paintLocks();sfx.unlock();push({locks:S.locks,station:st,mistakes:S.mistakes})}
@@ -571,54 +674,56 @@ function startClock(){var c=$('clock');c.style.display='block';c.classList.remov
    ========================================================= */
 (function(){var c=(new URLSearchParams(location.search)).get('c');if(c)$('ccode').value=c.toUpperCase().slice(0,6)})();
 ['uname','ccode'].forEach(function(i){$(i).addEventListener('input',function(){$('nameErr').textContent=''})});
-async function enter(){var n=$('uname').value.trim(),code=$('ccode').value.trim().toUpperCase();
- if(!n){$('nameErr').textContent='כתבו את השם שלכם לפני שמתחילים.';$('uname').focus();return}
- CL=null;if(code){var b=$('enterBtn');b.disabled=true;b.textContent='מתחבר…';
-  try{var c=await api('GET','classes/'+code);if(!c||!c.info){$('nameErr').textContent='לא מצאנו כיתה עם הקוד הזה. בדקו עם המורה.';b.disabled=false;b.textContent='כניסה למעבדה ←';return}
+async function enter(){var n=$('uname').value.trim(),code=$('ccode').value.trim().toUpperCase(),b=$('enterBtn');
+ if(!n){$('nameErr').textContent=t('nameReq');$('uname').focus();return}
+ CL=null;if(code){b.disabled=true;b.textContent=t('connecting');
+  try{var c=await api('GET','classes/'+code);if(!c||!c.info){$('nameErr').textContent=t('noClass');b.disabled=false;b.textContent=t('enter');return}
    CL={code:code,name:c.info.name,active:c.active||null,custom:c.custom||{}}}
-  catch(e){$('nameErr').textContent='אין חיבור לשרת הכיתה כרגע. אפשר למחוק את הקוד ולשחק בלי מעקב.';b.disabled=false;b.textContent='כניסה למעבדה ←';return}
-  b.disabled=false;b.textContent='כניסה למעבדה ←'}
+  catch(e){$('nameErr').textContent=t('noServer');b.disabled=false;b.textContent=t('enter');return}
+  b.disabled=false;b.textContent=t('enter')}
  S={name:n};sfx.click();showRooms()}
 function showRooms(){var list=allExps().filter(function(e){return !CL||!CL.active||CL.active[e.id]!==false});
- $('roomsNote').innerHTML=(CL?'<span class="classbadge">☁️ '+esc(CL.name)+' · '+esc(CL.code)+'</span> ':'')+'שלום '+esc(S.name)+'! כל חדר הוא ניסוי אחר.';
- $('rooms').innerHTML=list.map(function(e,i){var k=EXPS.indexOf(e);return '<button class="room r'+(k<0?5:k)+'" data-id="'+esc(e.id)+'"><span class="em">'+esc(e.icon)+'</span><b>'+esc(e.name)+'</b><span class="ar">'+esc(e.ar||'')+'</span><small>'+esc(e.story||'')+'</small></button>'}).join('')||'<p>המורה עוד לא פתח חדרים.</p>';
+ $('roomsNote').innerHTML=(CL?'<span class="classbadge">☁️ '+esc(CL.name)+' · '+esc(CL.code)+'</span> ':'')+esc(t('roomsHi',{n:S.name||''}));
+ $('rooms').innerHTML=list.map(function(e){var k=EXPS.indexOf(e);var sub=LANG==='ar'?e.name:(e.ar||'');
+  return '<button class="room r'+(k<0?5:k)+'" data-id="'+esc(e.id)+'"><span class="em">'+esc(e.icon)+'</span><b>'+esc(expTitle(e))+'</b><span class="sub2">'+esc(sub)+'</span><small>'+esc(expStory(e))+'</small></button>'}).join('')||'<p>'+t('noRooms')+'</p>';
  $('rooms').querySelectorAll('.room').forEach(function(b){b.onclick=function(){pickRoom(b.dataset.id)}});show('sRooms')}
 function pickRoom(id){var e=findExp(id);if(!e)return;S.exp=e;sfx.click();
- $('teamHero').innerHTML='<h2>'+esc(e.icon)+' '+esc(e.name)+'</h2><p>'+esc(e.story||'בצעו את הניסוי ופתחו את 3 המנעולים')+'. יש לכם 3 תחנות.</p><p class="ar">'+esc(e.ar||'')+'</p>';show('sTeam')}
+ $('teamHero').innerHTML='<h2>'+esc(e.icon)+' '+esc(expTitle(e))+'</h2><p>'+esc(expStory(e))+'. '+t('threeSt')+'</p><p class="sub2">'+esc(LANG==='ar'?e.name:(e.ar||''))+'</p>';show('sTeam')}
 function start(team){var e=S.exp;S={name:S.name,exp:e,preview:S.preview||null,team:team,t0:Date.now(),locks:0,mistakes:0,hyp:'',obs:'',a:{},r:{},step:0,done:false,feel:'',pid:Date.now().toString(36)+rid(4)};
  sfx.click();paintLocks();startClock();
- if(CL&&!S.preview){api('PUT','classes/'+CL.code+'/players/'+S.pid,{name:S.name,exp:e.id,expName:e.name,team:team,start:S.t0,station:1,locks:0,mistakes:0,updated:Date.now()}).then(function(){syncTag('ok')}).catch(function(){syncTag('err')})}
+ if(CL&&!S.preview){api('PUT','classes/'+CL.code+'/players/'+S.pid,{name:S.name,exp:e.id,expName:e.name,expAr:e.ar||'',team:team,start:S.t0,station:1,locks:0,mistakes:0,updated:Date.now()}).then(function(){syncTag('ok')}).catch(function(){syncTag('err')})}
  goS1()}
+function tag(i){var e=S.exp;return '<span class="tag">'+esc(e.icon)+' '+esc(expTitle(e))+' · '+t('stTag',{i:i})+'</span>'}
 
 /* station 1 */
-function goS1(){var e=S.exp,h='<span class="tag">'+esc(e.icon)+' '+esc(e.name)+' · תחנה 1 מתוך 3</span><h2>🛰️ מרכז הבקרה</h2>';
- if(S.team==='A'){h+='<p style="margin:0">הודעה התקבלה ממרכז הבקרה. בצעו את ההוראות כדי לפתוח את המנעול הראשון.</p><div class="letter"><b>📜 מכתב הפרופסור</b><p class="dense">'+esc(e.a1)+'</p></div><label class="lbl" for="a1">נסחו השערה:</label><textarea id="a1"></textarea><div class="err" id="e1"></div>'}
- else{h+='<p style="margin:0">הודעה התקבלה ממרכז הבקרה. מכשיר התרגום עוזר לכם.</p><div class="gadget"><div class="gt">📟 מכשיר התרגום · 1/3</div><div class="gq">💡 '+esc(e.hypQ)+'</div>'+
-  '<button class="listen" id="say1">🔊 הקשבה</button><div class="words">'+(e.words1||[]).map(function(w){return '<span class="wchip">'+esc(w[0])+' = <span class="ar">'+esc(w[1])+'</span></span>'}).join('')+'</div>'+
-  '<div class="choices" id="hypCh">'+e.hypOpts.map(function(o){return '<button>'+esc(o)+'</button>'}).join('')+'</div>'+(e.hypAr?'<p class="ar" style="margin:10px 0 0;opacity:.85">'+esc(e.hypAr)+'</p>':'')+'</div><div class="err" id="e1" style="color:#ffb3b3"></div>'}
- h+='<div class="actions"><button class="pri big" id="go1">פתיחת מנעול 1 🔓</button></div>';$('s1').innerHTML=h;
- $('go1').onclick=done1;if($('say1'))$('say1').onclick=function(){say(e.hypQ+' בחרו את ההשערה שלכם.')};
+function goS1(){var e=S.exp,h=tag(1)+'<h2>'+t('s1T')+'</h2>';
+ if(S.team==='A'){h+='<p style="margin:0">'+t('s1A')+'</p><div class="letter" dir="rtl"><b>'+t('letter')+'</b><p class="dense he">'+esc(e.a1)+'</p></div><label class="lbl he" for="a1">נסחו השערה:</label><textarea id="a1" class="he"></textarea><div class="err" id="e1"></div>'}
+ else{h+='<p style="margin:0">'+t('s1B')+'</p><div class="gadget"><div class="gt">'+t('gadget')+'</div><div class="gq he">💡 '+esc(e.hypQ)+'</div>'+
+  '<button class="listen" id="say1">'+t('listen')+'</button><div class="words">'+(e.words1||[]).map(function(w){return '<span class="wchip"><span class="he">'+esc(w[0])+'</span> = <span class="ar">'+esc(w[1])+'</span></span>'}).join('')+'</div>'+
+  '<div class="choices he" id="hypCh">'+e.hypOpts.map(function(o){return '<button>'+esc(o)+'</button>'}).join('')+'</div>'+(e.hypAr?'<p class="ar" style="margin:10px 0 0;opacity:.85">'+esc(e.hypAr)+'</p>':'')+'</div><div class="err" id="e1" style="color:#ffb3b3"></div>'}
+ h+='<div class="actions"><button class="pri big" id="go1">'+t('go1')+'</button></div>';$('s1').innerHTML=h;
+ $('go1').onclick=done1;if($('say1'))$('say1').onclick=function(){say(e.hypQ)};
  if($('hypCh'))$('hypCh').querySelectorAll('button').forEach(function(b){b.onclick=function(){S.hyp=b.textContent;sfx.click();$('hypCh').querySelectorAll('button').forEach(function(x){x.classList.toggle('sel',x===b)});$('e1').textContent=''}});
  show('sS1')}
 function done1(){if(S.locks>=1){show('sS2');return}
- if(S.team==='A'){var v=$('a1').value.trim();if(!v){$('e1').textContent='כתבו השערה לפני שממשיכים.';sfx.wrong();return}S.hyp=v}
- else if(!S.hyp){$('e1').textContent='בחרו השערה לפני שממשיכים.';sfx.wrong();return}
+ if(S.team==='A'){var v=$('a1').value.trim();if(!v){$('e1').textContent=t('e1A');sfx.wrong();return}S.hyp=v}
+ else if(!S.hyp){$('e1').textContent=t('e1B');sfx.wrong();return}
  push({hyp:S.hyp});unlock(2);countdown()}
 function countdown(){var o=document.createElement('div');o.className='overlay';document.body.appendChild(o);var n=3;
- function step(){if(n>0){o.innerHTML='<div><div class="num">'+n+'</div><div class="sub">🛰️ שיגור למטבח המדע…</div></div>';sfx.beep();n--;setTimeout(step,800)}
-  else{o.innerHTML='<div><div class="rocket">🚀</div><div class="sub">שיגור!</div></div>';tone(200,1.2,'sawtooth',.05);setTimeout(function(){o.remove();goS2()},1300)}}
+ function step(){if(n>0){o.innerHTML='<div><div class="num">'+n+'</div><div class="sub">'+t('launchTo')+'</div></div>';sfx.beep();n--;setTimeout(step,800)}
+  else{o.innerHTML='<div><div class="rocket">🚀</div><div class="sub">'+t('launch')+'</div></div>';tone(200,1.2,'sawtooth',.05);setTimeout(function(){o.remove();goS2()},1300)}}
  step()}
 
 /* station 2 */
 var FLOWER='<svg viewBox="0 0 80 150"><path d="M40 60 V150" stroke="#3c9a4d" stroke-width="5"/><path d="M40 105 q-18 -10 -22 -24 q16 4 22 18" fill="#5fbf6b"/>'+[0,60,120,180,240,300].map(function(a){return '<ellipse class="pet" cx="40" cy="22" rx="11" ry="20" transform="rotate('+a+' 40 40)"/>'}).join('')+'<circle cx="40" cy="40" r="10" fill="#ffc23d"/></svg>';
 function goS2(){var e=S.exp;S.step=0;
- var h='<span class="tag">'+esc(e.icon)+' '+esc(e.name)+' · תחנה 2 מתוך 3</span><h2>👨‍🍳 מטבח המדע</h2><p style="margin:0">השף-מדען מחכה! לחצו על החומרים הנכונים, בסדר הנכון. השף נותן כוכבים ⭐</p>';
- if(S.team==='A')h+='<div class="letter"><b>📜 מכתב הפרופסור</b><p class="dense">'+esc(e.a2)+'</p></div>';
- else h+='<ol class="steps" id="bsteps">'+e.steps.map(function(s,i){return '<li><span class="em">'+esc(s.ic)+'</span><span class="st"><b>'+(i+1)+'.</b> '+esc(s.t)+' <small class="ar" style="color:var(--muted)">('+esc(s.w)+')</small></span><button class="say" data-i="'+i+'">🔊</button></li>'}).join('')+'</ol>';
+ var h=tag(2)+'<h2>'+t('s2T')+'</h2><p style="margin:0">'+t('s2I')+'</p>';
+ if(S.team==='A')h+='<div class="letter"><b>'+t('letter')+'</b><p class="dense he">'+esc(e.a2)+'</p></div>';
+ else h+='<ol class="steps he" id="bsteps">'+e.steps.map(function(s,i){return '<li><span class="em">'+esc(s.ic)+'</span><span class="st"><b>'+(i+1)+'.</b> '+esc(s.t)+' <small class="ar" style="color:var(--muted)">('+esc(s.w)+')</small></span><button class="say" data-i="'+i+'">🔊</button></li>'}).join('')+'</ol>';
  var items=e.steps.map(function(s,i){return {he:s.he,ar:s.ar,ic:s.ic,k:'s'+i}}).concat(e.extra.map(function(x,i){return {he:x.he,ar:x.ar,ic:x.ic,k:'x'+i}})).sort(function(){return Math.random()-.5});
- h+='<div class="bench"><div class="shelf" id="shelf">'+items.map(function(g){return '<button class="ing" data-k="'+g.k+'"><span class="em">'+esc(g.ic)+'</span>'+esc(g.he)+(S.team==='B'?'<span class="ar">'+esc(g.ar)+'</span>':'')+'</button>'}).join('')+'</div>'+
-  '<div class="station"><div class="vessel" id="vessel"><div class="foam"></div><div class="flower" id="flower">'+FLOWER+'</div><div class="cup"><div class="liquid" id="liq"></div><div class="dots" id="dots">'+['#e63946','#ffb703','#2a9d8f','#4361ee'].map(function(c,i){return '<span style="background:'+c+';left:'+(18+i*22)+'px"></span>'}).join('')+'</div><div class="egg" id="egg">🥚</div></div></div><div class="chef">השף: <span class="stars" id="stars">⭐⭐⭐</span></div></div></div>'+
-  '<div class="fb" id="fb2"></div><div class="actions hidden" id="next2"><button class="pri big" id="go2">לדלת המעבדה ←</button></div>';
+ h+='<div class="bench"><div class="shelf" id="shelf">'+items.map(function(g){return '<button class="ing" data-k="'+g.k+'"><span class="em">'+esc(g.ic)+'</span><span class="he">'+esc(g.he)+'</span>'+(S.team==='B'?'<span class="ar">'+esc(g.ar)+'</span>':'')+'</button>'}).join('')+'</div>'+
+  '<div class="station"><div class="vessel" id="vessel"><div class="foam"></div><div class="flower" id="flower">'+FLOWER+'</div><div class="cup"><div class="liquid" id="liq"></div><div class="dots" id="dots">'+['#e63946','#ffb703','#2a9d8f','#4361ee'].map(function(c,i){return '<span style="background:'+c+';left:'+(18+i*22)+'px"></span>'}).join('')+'</div><div class="egg" id="egg">🥚</div></div></div><div class="chef">'+t('chef')+' <span class="stars" id="stars">⭐⭐⭐</span></div></div></div>'+
+  '<div class="fb" id="fb2"></div><div class="actions hidden" id="next2"><button class="pri big" id="go2">'+t('go2')+'</button></div>';
  $('s2').innerHTML=h;$('go2').onclick=goS3;
  document.querySelectorAll('#bsteps .say').forEach(function(b){b.onclick=function(){say(e.steps[+b.dataset.i].t)}});
  document.querySelectorAll('#shelf .ing').forEach(function(b){b.onclick=function(){addIng(b)}});paintBSteps();show('sS2')}
@@ -626,10 +731,10 @@ function paintBSteps(){var l=$('bsteps');if(!l)return;l.querySelectorAll('li').f
 function starsN(){return Math.max(1,3-Math.floor(S.mistakes/2))}
 function addIng(b){var e=S.exp,f=$('fb2');
  if(b.dataset.k==='s'+S.step){b.classList.add('used');var st=e.steps[S.step];S.step++;paintBSteps();sfx.pour();applyFx(st.fx||{});
-  if(S.step<e.steps.length){f.className='fb ok';f.textContent=S.team==='B'?'👍 מצוין! עכשיו שלב '+(S.step+1)+'.':'✔'}
-  else{setTimeout(function(){f.className='fb ok';f.textContent=e.done2||'✨ הניסוי הצליח!'},(st.fx&&st.fx.flower)?2600:300);unlock(3);document.querySelectorAll('.ing').forEach(function(x){x.classList.add('used')});setTimeout(function(){$('next2').classList.remove('hidden')},(st.fx&&st.fx.flower)?2600:600)}}
+  if(S.step<e.steps.length){f.className='fb ok';f.textContent=S.team==='B'?t('okNext',{n:S.step+1}):'✔'}
+  else{var dl=(st.fx&&st.fx.flower)?2600:300;setTimeout(function(){f.className='fb ok';f.textContent=(LANG==='ar'?(e.done2Ar||e.done2):e.done2)||t('expDone')},dl);unlock(3);document.querySelectorAll('.ing').forEach(function(x){x.classList.add('used')});setTimeout(function(){$('next2').classList.remove('hidden')},dl+300)}}
  else{S.mistakes++;sfx.wrong();b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');$('stars').textContent='⭐'.repeat(starsN());f.className='fb no';
-  f.textContent=S.team==='B'?'🙅 לא זה. הקשיבו לשלב '+(S.step+1)+' 🔊':'❌ שגוי';push({mistakes:S.mistakes})}}
+  f.textContent=S.team==='B'?t('wrongB',{n:S.step+1}):t('wrongA');push({mistakes:S.mistakes})}}
 function spawn(cls,txt,n){var w=$('vessel');for(var i=0;i<n;i++){(function(i){setTimeout(function(){var b=document.createElement('span');b.className=cls;if(txt)b.textContent=txt;b.style.left=(20+Math.random()*120)+'px';w.appendChild(b);setTimeout(function(){b.remove()},1500)},i*90)})(i)}}
 function applyFx(fx){var liq=$('liq'),w=$('vessel');
  if(fx.h)liq.style.height=fx.h+'%';if(fx.c)liq.style.background=fx.c;
@@ -640,152 +745,159 @@ function applyFx(fx){var liq=$('liq'),w=$('vessel');
  if(fx.erupt){w.classList.add('erupt');if(fx.foamColor)w.querySelector('.foam').style.backgroundColor=fx.foamColor;sfx.bubbles();spawn('bub','',16)}
  if(fx.bub){sfx.bubbles();spawn('bub','',12)}
  if(fx.sparkle){sfx.win();spawn('spark','✨',16)}
- if(fx.flower){var fl=$('flower');fl.classList.add('on');var wt=document.createElement('div');wt.className='wait';wt.textContent='⏳ עוברות כמה שעות…';w.appendChild(wt);
+ if(fx.flower){var fl=$('flower');fl.classList.add('on');var wt=document.createElement('div');wt.className='wait';wt.textContent=t('waitH');w.appendChild(wt);
   setTimeout(function(){fl.querySelectorAll('.pet').forEach(function(p){p.style.fill=fx.flower})},800);setTimeout(function(){wt.remove();sfx.win()},2600)}}
 
 /* station 3 */
 function goS3(){if(S.s3){show('sS3');return}S.s3=true;var e=S.exp;
- var h='<span class="tag">'+esc(e.icon)+' '+esc(e.name)+' · תחנה 3 מתוך 3</span><h2>🚪 דלת המעבדה · המנעול האחרון</h2><div class="doorwrap"><div class="door" id="door"><div class="light">☀️</div><div class="pan pl"><span class="lockic">🔒</span></div><div class="pan pr"></div></div></div>';
- if(S.team==='A')h+='<div class="letter"><b>📜 מכתב הפרופסור</b><p class="dense">'+esc(e.a3||A3STD)+'</p></div><label class="lbl" for="a2">תעדו את התצפית:</label><textarea id="a2"></textarea><label class="lbl" for="a3">הסיקו מסקנה ובחנו את תקפות ההשערה:</label><textarea id="a3"></textarea>';
+ var h=tag(3)+'<h2>'+t('s3T')+'</h2><div class="doorwrap"><div class="door" id="door"><div class="light">☀️</div><div class="pan pl"><span class="lockic">🔒</span></div><div class="pan pr"></div></div></div>';
+ if(S.team==='A')h+='<div class="letter"><b>'+t('letter')+'</b><p class="dense he">'+esc(e.a3||A3STD)+'</p></div><div class="he"><label class="lbl" for="a2">תעדו את התצפית:</label><textarea id="a2"></textarea><label class="lbl" for="a3">הסיקו מסקנה ובחנו את תקפות ההשערה:</label><textarea id="a3"></textarea></div>';
  else{var obs=[e.obsOk].concat(e.obsNo).sort(function(){return Math.random()-.5});
-  h+='<div class="card" style="margin:0 0 12px"><b>👁️ '+esc(e.obsQ||'מה ראיתם?')+'</b> <button class="say sm" id="say3">🔊</button> <span class="wchip">תַּצְפִּית = <span class="ar">مشاهدة</span></span><div class="choices" id="obsCh">'+obs.map(function(o){return '<button>'+esc(o)+'</button>'}).join('')+'</div><div class="fb" id="fbo"></div></div>'+
-  '<div class="card" style="margin:0"><b>✍️ דוח המעבדה</b> <span class="wchip">מַסְקָנָה = <span class="ar">استنتاج</span></span><p style="margin:6px 0 10px;color:var(--muted);font-size:16px">השלימו את המשפטים. לחיצה על מילה מוסיפה אותה למשפט שבו נמצא הסמן.</p>'+
-  '<div class="starter"><span class="fixed">ההשערה שלי</span><select id="r3"><option>נכונה</option><option>לא נכונה</option></select><span class="fixed">כי…</span><input type="text" id="r4"></div>'+
-  '<div class="starter"><span class="fixed">המסקנה שלי היא ש…</span><input type="text" id="r5"></div><div class="bank" id="bank">'+(e.bank||[]).map(function(w){return '<button>'+esc(w)+'</button>'}).join('')+'</div>'+
-  '<p class="ar" style="margin:8px 0 0;color:var(--muted);font-size:15px">أكملوا الجمل. اضغطوا على كلمة لإضافتها.</p></div>'}
- h+='<div class="err" id="e3"></div><div class="actions"><button class="pri big" id="go3">פתיחת המנעול האחרון 🔓</button></div>';$('s3').innerHTML=h;$('go3').onclick=done3;show('sS3');
+  h+='<div class="card" style="margin:0 0 12px"><b class="he">👁️ '+esc(e.obsQ||'מה ראיתם?')+'</b> <button class="say sm" id="say3">🔊</button> <span class="wchip"><span class="he">תַּצְפִּית</span> = <span class="ar">مشاهدة</span></span><div class="choices he" id="obsCh">'+obs.map(function(o){return '<button>'+esc(o)+'</button>'}).join('')+'</div><div class="fb" id="fbo"></div></div>'+
+  '<div class="card" style="margin:0"><b>'+t('repCard')+'</b> <span class="wchip"><span class="he">מַסְקָנָה</span> = <span class="ar">استنتاج</span></span><p style="margin:6px 0 10px;color:var(--muted);font-size:16px">'+t('repHint')+'</p>'+
+  '<div class="he"><div class="starter"><span class="fixed">ההשערה שלי</span><select id="r3"><option>נכונה</option><option>לא נכונה</option></select><span class="fixed">כי…</span><input type="text" id="r4"></div>'+
+  '<div class="starter"><span class="fixed">המסקנה שלי היא ש…</span><input type="text" id="r5"></div><div class="bank" id="bank">'+(e.bank||[]).map(function(w){return '<button>'+esc(w)+'</button>'}).join('')+'</div></div></div>'}
+ h+='<div class="err" id="e3"></div><div class="actions"><button class="pri big" id="go3">'+t('go3')+'</button></div>';$('s3').innerHTML=h;$('go3').onclick=done3;show('sS3');
  if(S.team==='B'){$('say3').onclick=function(){say(e.obsQ||'מה ראיתם?')};
   $('obsCh').querySelectorAll('button').forEach(function(b){b.onclick=function(){$('obsCh').querySelectorAll('button').forEach(function(x){x.classList.toggle('sel',x===b)});var f=$('fbo');
-   if(b.textContent===e.obsOk){S.obs=b.textContent;f.className='fb ok';f.textContent=e.obsFb||'נכון!';sfx.click()}else{S.obs='';S.mistakes++;f.className='fb no';f.textContent='הסתכלו שוב על הכוס 👀';sfx.wrong();push({mistakes:S.mistakes})}}});
+   if(b.textContent===e.obsOk){S.obs=b.textContent;f.className='fb ok';f.textContent=(LANG==='ar'?(e.obsFbAr||t('correct')):(e.obsFb||t('correct')));sfx.click()}else{S.obs='';S.mistakes++;f.className='fb no';f.textContent=t('lookAgain');sfx.wrong();push({mistakes:S.mistakes})}}});
   var last=null;['r4','r5'].forEach(function(id){$(id).addEventListener('focus',function(){last=this})});
   $('bank').querySelectorAll('button').forEach(function(b){b.onclick=function(){var f=last||$('r5');f.value=(f.value+' '+b.textContent).trim();f.focus();sfx.click()}})}}
-function done3(){var e=$('e3');
- if(S.team==='A'){var a2=$('a2').value.trim(),a3=$('a3').value.trim();if(!a2||!a3){e.textContent='ענו על שתי השאלות לפני שפותחים את הדלת.';sfx.wrong();return}S.a={obs:a2,con:a3}}
- else{if(!S.obs){e.textContent='בחרו מה ראיתם.';sfx.wrong();return}var r4=$('r4').value.trim(),r5=$('r5').value.trim();if(!r4||!r5){e.textContent='השלימו את כל המשפטים.';sfx.wrong();return}S.r={ok:$('r3').value,why:r4,con:r5}}
+function done3(){var el=$('e3');
+ if(S.team==='A'){var a2=$('a2').value.trim(),a3=$('a3').value.trim();if(!a2||!a3){el.textContent=t('e3A');sfx.wrong();return}S.a={obs:a2,con:a3}}
+ else{if(!S.obs){el.textContent=t('e3obs');sfx.wrong();return}var r4=$('r4').value.trim(),r5=$('r5').value.trim();if(!r4||!r5){el.textContent=t('e3fill');sfx.wrong();return}S.r={ok:$('r3').value,why:r4,con:r5}}
  unlock(4);$('door').classList.add('open');setTimeout(function(){finish(true)},1500)}
 
 /* finish */
 function reportText(){if(S.team==='A')return 'השערה: '+(S.hyp||'—')+'\nתצפית: '+((S.a&&S.a.obs)||'—')+'\nמסקנה: '+((S.a&&S.a.con)||'—');
  return 'שיערתי ש'+(S.hyp||'…')+'.\nראיתי ש'+(S.obs||'…')+'.\nההשערה שלי '+((S.r&&S.r.ok)||'…')+', כי '+((S.r&&S.r.why)||'…')+'.\nהמסקנה שלי היא ש'+((S.r&&S.r.con)||'…')+'.'}
+function sciHtml(e){var ar=e.custom?esc(e.sciAr||''):(e.sciAr||''),he=e.custom?esc(e.sci||''):(e.sci||'');
+ var first=LANG==='ar'?ar:he,second=LANG==='ar'?he:ar;
+ return '<b>'+t('sciT')+'</b><br>'+(first?'<div class="'+(LANG==='ar'?'ar':'he')+'">'+first+'</div>':'')+(second?'<div class="'+(LANG==='ar'?'he':'ar')+'" style="margin-top:8px;opacity:.85;font-size:16px">'+second+'</div>':'')}
+function bindFeel(){document.querySelectorAll('#feel button').forEach(function(b){b.classList.toggle('sel',!!S.feel&&b.dataset.f===S.feel);b.onclick=function(){document.querySelectorAll('#feel button').forEach(function(x){x.classList.remove('sel')});b.classList.add('sel');S.feel=b.dataset.f;saveScore();push({feel:S.feel});sfx.click()}})}
 function finish(win){if(S.done)return;S.done=true;clearInterval(tick);$('clock').style.display='none';
  S.time=win?elapsed():Math.min(elapsed(),LIMIT);S.win=win;S.stars=S.locks>=2?starsN():0;var e=S.exp;
  var hero=$('endHero');hero.className='endhero '+(win?'win':'lose');
- hero.innerHTML=(win?'<h2>🎉 ברחתם מהמעבדה!</h2>':'<h2>⏰ הזמן נגמר… הדלת נשארה נעולה</h2>')+'<div>'+esc(S.name)+' · '+esc(e.icon)+' '+esc(e.name)+' · '+(S.team==='A'?'📜 צוות "מכתב הפרופסור"':'📟 צוות "מכשיר התרגום"')+'</div><div class="bigtime">'+fmt(S.time)+'</div><div class="kpis"><span class="kpi">🔓 '+S.locks+' / 3 מנעולים</span><span class="kpi">השף: '+(S.stars?'⭐'.repeat(S.stars):'—')+'</span></div>';
+ hero.innerHTML='<h2>'+(win?t('win'):t('lose'))+'</h2><div>'+esc(S.name)+' · '+esc(e.icon)+' '+esc(expTitle(e))+' · '+teamName(S.team)+'</div><div class="bigtime">'+fmt(S.time)+'</div><div class="kpis"><span class="kpi">'+t('locksK',{n:S.locks})+'</span><span class="kpi">'+t('chef')+' '+(S.stars?'⭐'.repeat(S.stars):'—')+'</span></div>';
  if(win){sfx.win();for(var i=0;i<40;i++){var c=document.createElement('span');c.className='confetti';c.style.left=Math.random()*100+'%';c.style.background=['#ffc23d','#ff6b4a','#3ad6b3','#fff','#8f7bff'][i%5];c.style.animationDelay=(Math.random()*.8)+'s';hero.appendChild(c)}}else sfx.lose();
- var rep=reportText();$('endReport').textContent=rep;
- $('endSci').innerHTML='<b>🔬 מה קרה בניסוי?</b><br>'+(e.custom?esc(e.sci):e.sci);$('peekBox').classList.add('hidden');
- document.querySelectorAll('#feel button').forEach(function(b){b.classList.remove('sel');b.onclick=function(){document.querySelectorAll('#feel button').forEach(function(x){x.classList.remove('sel')});b.classList.add('sel');S.feel=b.dataset.f;saveScore();push({feel:S.feel});sfx.click()}});
- saveScore();push({station:win?5:6,locks:S.locks,end:Date.now(),time:S.time,win:win,stars:S.stars,mistakes:S.mistakes,hyp:S.hyp,obs:S.team==='A'?S.a.obs||'':S.obs,con:S.team==='A'?(S.a.con||''):((S.r&&S.r.con)||''),report:rep});
+ var rep=reportText();$('endReport').textContent=rep;$('endSci').innerHTML=sciHtml(e);$('peekBox').classList.add('hidden');bindFeel();
+ saveScore();push({station:win?5:6,locks:S.locks,end:Date.now(),time:S.time,win:win,stars:S.stars,mistakes:S.mistakes,hyp:S.hyp,obs:S.team==='A'?(S.a.obs||''):S.obs,con:S.team==='A'?(S.a.con||''):((S.r&&S.r.con)||''),report:rep});
  show('sEnd')}
 function peek(){var e=S.exp,p=$('peekBox'),h;
- if(S.team==='A')h='<h3>📟 כך נראה אצל צוות "מכשיר התרגום":</h3><h4>🛰️ תחנה 1</h4>שאלה קצרה: "'+esc(e.hypQ)+'" + 🔊 הקראה + תרגום לערבית + '+e.hypOpts.length+' תשובות לבחירה.<h4>👨‍🍳 תחנה 2</h4>'+e.steps.map(function(s,i){return (i+1)+'. '+esc(s.ic)+' '+esc(s.t)}).join(' · ')+'<br>כל חומר על המדף כתוב גם בערבית, וכל שלב מוקרא.<h4>🚪 תחנה 3</h4>בחירת תצפית, פתיחי משפטים מוכנים ובנק מילים.<p class="note">⏱️ בלי הגבלת זמן</p>';
- else h='<h3>📜 כך נראה אצל צוות "מכתב הפרופסור":</h3><h4>🛰️ תחנה 1</h4><p class="dense">'+esc(e.a1)+'</p><h4>👨‍🍳 תחנה 2</h4><p class="dense">'+esc(e.a2)+'</p><h4>🚪 תחנה 3</h4><p class="dense">'+esc(e.a3||A3STD)+'</p><p class="note">⏱️ 5 דקות · בלי הקראה · בלי תרגום · בלי פתיחי משפטים</p>';
- p.innerHTML=h+'<p style="font-weight:700;margin-bottom:0">💡 אותו ניסוי. אותו מדע. ההבדל היחיד: השפה.</p>';p.classList.remove('hidden');p.scrollIntoView({behavior:'smooth'})}
+ if(S.team==='A')h='<h3>'+t('peekBT')+'</h3><h4>🛰️ '+t('st1')+'</h4>'+esc(t('peekB1',{q:e.hypQ,n:e.hypOpts.length}))+'<h4>👨‍🍳 '+t('st2')+'</h4><div class="he">'+e.steps.map(function(s,i){return (i+1)+'. '+esc(s.ic)+' '+esc(s.t)}).join(' · ')+'</div>'+t('peekB2')+'<h4>🚪 '+t('st3')+'</h4>'+t('peekB3')+'<p class="note">'+t('peekBn')+'</p>';
+ else h='<h3>'+t('peekAT')+'</h3><h4>🛰️ '+t('st1')+'</h4><p class="dense he">'+esc(e.a1)+'</p><h4>👨‍🍳 '+t('st2')+'</h4><p class="dense he">'+esc(e.a2)+'</p><h4>🚪 '+t('st3')+'</h4><p class="dense he">'+esc(e.a3||A3STD)+'</p><p class="note">'+t('peekAn')+'</p>';
+ p.innerHTML=h+'<p style="font-weight:700;margin-bottom:0">'+t('peekEnd')+'</p>';p.classList.remove('hidden');p.scrollIntoView({behavior:'smooth'})}
 function anotherRoom(){var n=S.name;clearInterval(tick);S={name:n};paintLocks();showRooms()}
 function restart(){clearInterval(tick);S={};$('clock').style.display='none';paintLocks();$('uname').value='';$('nameErr').textContent='';show('sWelcome')}
 
 /* local board */
 var mem=[];
 function load(){try{return JSON.parse(ls(KEY)||'[]')}catch(e){return []}}
-function saveScore(){if(S.preview)return;var rec={id:S.pid,name:S.name,exp:S.exp.icon+' '+S.exp.name,team:S.team,locks:S.locks,time:S.time,win:S.win,stars:S.stars,feel:S.feel};
+function saveScore(){if(S.preview||!S.exp)return;var rec={id:S.pid,name:S.name,exp:S.exp.icon+' '+S.exp.name,expAr:S.exp.icon+' '+(S.exp.ar||S.exp.name),team:S.team,locks:S.locks,time:S.time,win:S.win,stars:S.stars,feel:S.feel,mistakes:S.mistakes};
  var a=load();if(!a.length&&mem.length)a=mem;var i=a.findIndex(function(x){return x.id===rec.id});if(i>=0)a[i]=rec;else a.push(rec);mem=a;ls(KEY,JSON.stringify(a))}
-function teamSum(a,t,timeKey){var g=a.filter(function(r){return r.team===t}),w=g.filter(function(r){return r.win});var avg=w.length?Math.round(w.reduce(function(s,r){return s+(r[timeKey]||0)},0)/w.length):null;
+function teamSum(a,x,timeKey){var g=a.filter(function(r){return r.team===x}),w=g.filter(function(r){return r.win});var avg=w.length?Math.round(w.reduce(function(s,r){return s+(r[timeKey]||0)},0)/w.length):null;
  var mis=g.length?(g.reduce(function(s,r){return s+(r.mistakes||0)},0)/g.length).toFixed(1):'—';
- return '<div class="sumc"><b>'+(t==='A'?'📜 צוות "מכתב הפרופסור"':'📟 צוות "מכשיר התרגום"')+'</b><div>ברחו: <span class="v">'+w.length+'</span> מתוך '+g.length+'</div><div>זמן ממוצע: <b>'+(avg===null?'—':fmt(avg))+'</b>'+(g.length&&g[0].mistakes!==undefined?' · טעויות בממוצע: <b>'+mis+'</b>':'')+'</div></div>'}
+ return '<div class="sumc"><b>'+teamName(x)+'</b><div>'+t('escaped')+' <span class="v">'+w.length+'</span> '+t('of')+' '+g.length+'</div><div>'+t('avgT')+' <b>'+(avg===null?'—':fmt(avg))+'</b> · '+t('avgM')+' <b>'+mis+'</b></div></div>'}
+function roomLabel(r){return LANG==='ar'?(r.expAr||r.exp||((r.expAr||r.expName)||'')):(r.exp||r.expName||'')}
 function showBoard(){if(cur!=='sBoard')boardFrom=cur;var a=load();if(!a.length)a=mem;a=a.slice().sort(function(x,y){return (y.locks-x.locks)||(x.time-y.time)});
- $('rows').innerHTML=a.length?a.map(function(r,i){return '<tr><td>'+(i+1)+'</td><td>'+esc(r.name)+'</td><td>'+esc(r.exp||'')+'</td><td>'+(r.team==='A'?'📜':'📟')+'</td><td>'+r.locks+'/3'+(r.win?' 🎉':'')+'</td><td>'+fmt(r.time)+'</td><td>'+(r.stars?'⭐'.repeat(r.stars):'—')+'</td><td>'+esc(r.feel||'')+'</td></tr>'}).join(''):'<tr><td colspan="8" style="text-align:center;color:var(--muted)">עדיין אין תוצאות</td></tr>';
- $('sum').innerHTML=teamSum(a,'A','time')+teamSum(a,'B','time');$('clearBtn').textContent='ניקוי הלוח';$('clearBtn').dataset.c='';show('sBoard')}
-function clearBoard(){var b=$('clearBtn');if(b.dataset.c!=='1'){b.dataset.c='1';b.textContent='לחצו שוב לאישור המחיקה';return}ls(KEY,'[]');mem=[];showBoard()}
+ $('rows').innerHTML=a.length?a.map(function(r,i){return '<tr><td>'+(i+1)+'</td><td>'+esc(r.name)+'</td><td>'+esc(roomLabel(r))+'</td><td>'+(r.team==='A'?'📜':'📟')+'</td><td>'+r.locks+'/3'+(r.win?' 🎉':'')+'</td><td>'+fmt(r.time)+'</td><td>'+(r.stars?'⭐'.repeat(r.stars):'—')+'</td><td>'+esc(feelLabel(r.feel))+'</td></tr>'}).join(''):'<tr><td colspan="8" style="text-align:center;color:var(--muted)">'+t('noRes')+'</td></tr>';
+ $('sum').innerHTML=teamSum(a,'A','time')+teamSum(a,'B','time');$('clearBtn').textContent=t('clear');$('clearBtn').dataset.c='';show('sBoard')}
+function clearBoard(){var b=$('clearBtn');if(b.dataset.c!=='1'){b.dataset.c='1';b.textContent=t('clearSure');return}ls(KEY,'[]');mem=[];showBoard()}
 
 /* certificate + downloads */
 function saveFile(name,blob){var plain=function(){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove()};
  if(window.claude&&window.claude.use){window.claude.use('downloads').then(function(dl){if(dl)return dl.save({filename:name,data:blob});plain()}).catch(function(e){console.warn(e)})}else plain()}
-function certificate(){try{var c=document.createElement('canvas');c.width=1200;c.height=800;var x=c.getContext('2d');
+function certificate(){try{var c=document.createElement('canvas');c.width=1200;c.height=800;var x=c.getContext('2d'),F=LANG==='ar'?'"Noto Sans Arabic", Heebo, Arial':'Heebo, Arial';
  var g=x.createLinearGradient(0,0,1200,800);g.addColorStop(0,'#141b3d');g.addColorStop(1,'#26306b');x.fillStyle=g;x.fillRect(0,0,1200,800);
  x.strokeStyle='#ffc23d';x.lineWidth=14;x.strokeRect(30,30,1140,740);x.lineWidth=3;x.strokeRect(54,54,1092,692);
  x.direction='rtl';x.textAlign='center';x.fillStyle='#ffc23d';x.font='800 40px Heebo, Arial';x.fillText('חוכמה, תבונה ודעת',600,130);
- x.fillStyle='#fff';x.font='800 80px Heebo, Arial';x.fillText(S.win?'תעודת מדען/ית מצטיין/ת':'תעודת מדען/ית אמיץ/ה',600,250);
- x.font='500 38px Heebo, Arial';x.fillText('מוענקת ל',600,330);x.fillStyle='#3ad6b3';x.font='800 78px Heebo, Arial';x.fillText(S.name,600,425);
- x.fillStyle='#fff';x.font='500 36px Heebo, Arial';x.fillText((S.win?'על בריחה מוצלחת מהחדר: ':'על השתתפות בחדר: ')+S.exp.name+' '+S.exp.icon,600,510);
- x.fillText('זמן: '+fmt(S.time)+'  ·  מנעולים: '+S.locks+'/3  ·  כוכבים: '+(S.stars||0),600,575);
- x.font='400 26px Heebo, Arial';x.fillStyle='#c9cdf0';x.fillText('מעבדת השפה · פיתוח: מייס עודה',600,700);sfx.win();
- c.toBlob(function(b){saveFile('תעודה-'+S.name+'.png',b)},'image/png')}catch(e){console.warn(e)}}
+ x.fillStyle='#fff';x.font='800 76px '+F;x.fillText(S.win?t('certWin'):t('certTry'),600,250);
+ x.font='500 38px '+F;x.fillText(t('certTo'),600,330);x.fillStyle='#3ad6b3';x.font='800 78px '+F;x.fillText(S.name,600,425);
+ x.fillStyle='#fff';x.font='500 36px '+F;x.fillText((S.win?t('certOk'):t('certPart'))+expTitle(S.exp)+' '+S.exp.icon,600,510);
+ x.fillText(t('certT')+': '+fmt(S.time)+'  ·  '+t('certL')+': '+S.locks+'/3  ·  '+t('certS')+': '+(S.stars||0),600,575);
+ x.font='400 26px '+F;x.fillStyle='#c9cdf0';x.fillText(t('brand')+' · '+(LANG==='ar'?'ميس عودة':'מייס עודה'),600,700);sfx.win();
+ c.toBlob(function(b){saveFile(t('certFile')+'-'+S.name+'.png',b)},'image/png')}catch(e){console.warn(e)}}
 
 /* =========================================================
    TEACHER
    ========================================================= */
-var T=null,poll=null,PL={},openRow={};
+var T=null,poll=null,PL={},openRow={},expDirty=false;
 function showTeacher(){var r=[];try{r=JSON.parse(ls('maabada_tclasses')||'[]')}catch(e){}
- $('recent').innerHTML=r.length?'<p class="lbl">הכיתות שלי במכשיר הזה:</p>'+r.map(function(c){return '<button class="sm" style="margin:0 0 6px 6px" data-c="'+esc(c.code)+'">'+esc(c.name)+' · '+esc(c.code)+'</button>'}).join(''):'';
+ $('recent').innerHTML=r.length?'<p class="lbl">'+t('myClasses')+'</p>'+r.map(function(c){return '<button class="sm" style="margin:0 0 6px 6px" data-c="'+esc(c.code)+'">'+esc(c.name)+' · '+esc(c.code)+'</button>'}).join(''):'';
  $('recent').querySelectorAll('button').forEach(function(b){b.onclick=function(){var c=r.filter(function(x){return x.code===b.dataset.c})[0];T={code:c.code,name:c.name,teacher:c.teacher};openDash()}});show('sTeacher')}
 function remember(c){var r=[];try{r=JSON.parse(ls('maabada_tclasses')||'[]')}catch(e){}r=r.filter(function(x){return x.code!==c.code});r.unshift({code:c.code,name:c.name,teacher:c.teacher});ls('maabada_tclasses',JSON.stringify(r.slice(0,8)))}
-async function createClass(){var n=$('tcName').value.trim(),t=$('tcTeacher').value.trim(),p=$('tcPin').value.trim(),er=$('tcErr');
- if(!n||!t){er.textContent='כתבו שם כיתה ושם מורה.';return}if(!/^\d{4,8}$/.test(p)){er.textContent='הקוד הסודי צריך להיות 4 ספרות לפחות.';return}er.textContent='יוצר כיתה…';
+async function createClass(){var n=$('tcName').value.trim(),tn=$('tcTeacher').value.trim(),p=$('tcPin').value.trim(),er=$('tcErr');
+ if(!n||!tn){er.textContent=t('needCl');return}if(!/^\d{4,8}$/.test(p)){er.textContent=t('needPin');return}er.textContent=t('creating');
  try{var code='';for(var i=0;i<6;i++){code=rid(5);var ex=await api('GET','classes/'+code+'/info');if(!ex)break}
   var active={};EXPS.forEach(function(e){active[e.id]=true});
-  await api('PUT','classes/'+code,{info:{name:n,teacher:t,pin:await sha(code+':'+p),created:Date.now()},active:active});
-  T={code:code,name:n,teacher:t};remember(T);er.textContent='';openDash()}
- catch(e){er.textContent='לא הצלחנו להתחבר לשרת. ודאו שהאתר פתוח מהקישור ב-GitHub ושיש אינטרנט.'}}
-async function openClass(){var code=$('toCode').value.trim().toUpperCase(),p=$('toPin').value.trim(),er=$('toErr');if(!code||!p){er.textContent='כתבו קוד כיתה וקוד סודי.';return}er.textContent='בודק…';
- try{var info=await api('GET','classes/'+code+'/info');if(!info){er.textContent='לא נמצאה כיתה עם הקוד הזה.';return}
-  if(info.pin!==await sha(code+':'+p)){er.textContent='הקוד הסודי לא נכון.';return}T={code:code,name:info.name,teacher:info.teacher};remember(T);er.textContent='';openDash()}
- catch(e){er.textContent='לא הצלחנו להתחבר לשרת.'}}
+  await api('PUT','classes/'+code,{info:{name:n,teacher:tn,pin:await sha(code+':'+p),created:Date.now()},active:active});
+  T={code:code,name:n,teacher:tn};remember(T);er.textContent='';openDash()}
+ catch(e){er.textContent=t('serverErr')}}
+async function openClass(){var code=$('toCode').value.trim().toUpperCase(),p=$('toPin').value.trim(),er=$('toErr');if(!code||!p){er.textContent=t('needCode');return}er.textContent=t('checking');
+ try{var info=await api('GET','classes/'+code+'/info');if(!info){er.textContent=t('noSuch');return}
+  if(info.pin!==await sha(code+':'+p)){er.textContent=t('badPin');return}T={code:code,name:info.name,teacher:info.teacher};remember(T);er.textContent='';openDash()}
+ catch(e){er.textContent=t('serverErr2')}}
 function classLink(){return location.origin+location.pathname+'?c='+T.code}
-function copyLink(){var l=classLink();try{navigator.clipboard.writeText(l).then(function(){$('dLive').textContent='✔ הקישור הועתק'})}catch(e){}}
-function openDash(){T.active=T.active||{};T.custom=T.custom||{};$('dTitle').textContent='🏫 '+T.name;$('dSub').textContent='מורה: '+(T.teacher||'');$('dCode').textContent=T.code;$('dLink').textContent=classLink();PL={};openRow={};dTab('live');show('sDash');refresh();stopPoll();poll=setInterval(refresh,3000)}
+function copyLink(){var l=classLink();try{navigator.clipboard.writeText(l).then(function(){$('dLive').textContent=t('copied')})}catch(e){}}
+function openDashLabels(){if(!T)return;$('dTitle').textContent='🏫 '+T.name;$('dSub').textContent=t('teacherL')+(T.teacher||'');$('dCode').textContent=T.code;$('dLink').textContent=classLink()}
+function openDash(){T.active=T.active||{};T.custom=T.custom||{};openDashLabels();PL={};openRow={};dTab('live');show('sDash');refresh();stopPoll();poll=setInterval(refresh,3000)}
 function stopPoll(){if(poll){clearInterval(poll);poll=null}}
 async function refresh(){if(!T)return;try{var c=await api('GET','classes/'+T.code);c=c||{};PL=c.players||{};T.active=c.active||{};T.custom=c.custom||{};
- $('dLive').textContent='מתעדכן בזמן אמת · '+new Date().toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit',second:'2-digit'});renderDash();if(!$('tExps').classList.contains('hidden')&&!expDirty)renderExps()}
- catch(e){$('dLive').textContent='⚠️ אין חיבור – מנסה שוב…'}}
-function dTab(t){document.querySelectorAll('#dTabs button').forEach(function(b){b.classList.toggle('on',b.dataset.t===t)});$('tLive').classList.toggle('hidden',t!=='live');$('tExps').classList.toggle('hidden',t!=='exps');if(t==='exps'){expDirty=false;renderExps()}}
-var WHERE={1:'🛰️ מרכז הבקרה',2:'👨‍🍳 מטבח המדע',3:'🚪 דלת המעבדה',4:'🚪 דלת המעבדה',5:'🎉 ברח/ה',6:'⏰ נגמר הזמן'};
+ $('dLive').textContent=t('liveUpd',{t:new Date().toLocaleTimeString(LANG==='ar'?'ar':'he-IL',{hour:'2-digit',minute:'2-digit',second:'2-digit'})});renderDash();if(!$('tExps').classList.contains('hidden')&&!expDirty)renderExps()}
+ catch(e){$('dLive').textContent=t('noConn')}}
+function dTab(x){document.querySelectorAll('#dTabs button').forEach(function(b){b.classList.toggle('on',b.dataset.tab===x)});$('tLive').classList.toggle('hidden',x!=='live');$('tExps').classList.toggle('hidden',x!=='exps');if(x==='exps'){expDirty=false;renderExps()}}
+function whereL(st){return {1:t('w1'),2:t('w2'),3:t('w3'),4:t('w3'),5:t('w5'),6:t('w6')}[st]||''}
 function plist(){var f=$('dFilter').value;return Object.keys(PL).map(function(k){var r=PL[k];r.id=k;return r}).filter(function(r){return !f||r.exp===f}).sort(function(a,b){return (b.start||0)-(a.start||0)})}
 function liveTime(r){if(r.time!=null)return r.time;var s=Math.floor((Date.now()-(r.start||Date.now()))/1000);return r.team==='A'?Math.min(s,LIMIT):s}
-function renderDash(){var exps={};Object.keys(PL).forEach(function(k){exps[PL[k].exp]=PL[k].expName});var sel=$('dFilter'),v=sel.value;
- sel.innerHTML='<option value="">כל החדרים</option>'+Object.keys(exps).map(function(k){return '<option value="'+esc(k)+'"'+(k===v?' selected':'')+'>'+esc(exps[k])+'</option>'}).join('');
+function pRoom(r){return LANG==='ar'&&r.expAr?r.expAr:(r.expName||'')}
+function renderDash(){if(!T)return;var exps={};Object.keys(PL).forEach(function(k){exps[PL[k].exp]=pRoom(PL[k])});var sel=$('dFilter'),v=sel.value;
+ sel.innerHTML='<option value="">'+t('allRooms')+'</option>'+Object.keys(exps).map(function(k){return '<option value="'+esc(k)+'"'+(k===v?' selected':'')+'>'+esc(exps[k])+'</option>'}).join('');
  var a=plist();a.forEach(function(r){r.tt=liveTime(r)});
  $('dSum').innerHTML=teamSum(a,'A','tt')+teamSum(a,'B','tt');
  $('dRows').innerHTML=a.length?a.map(function(r){var stale=!r.end&&Date.now()-(r.updated||0)>600000;
-  return '<tr class="click" data-id="'+esc(r.id)+'"><td><b>'+esc(r.name)+'</b></td><td>'+esc(r.expName||'')+'</td><td>'+(r.team==='A'?'📜 מכתב':'📟 מכשיר')+'</td><td>'+(WHERE[r.station]||'')+(stale?' <span class="pill">לא פעיל</span>':'')+'</td><td>'+(r.locks||0)+'/3</td><td>'+fmt(r.tt)+'</td><td>'+(r.mistakes||0)+'</td><td>'+esc(r.feel||'')+'</td></tr>'+
-   (openRow[r.id]?'<tr class="det"><td colspan="8"><b>השערה:</b> '+esc(r.hyp||'—')+'\n<b>תצפית:</b> '+esc(r.obs||'—')+'\n<b>מסקנה:</b> '+esc(r.con||'—')+'</td></tr>':'')}).join(''):'<tr><td colspan="8" style="text-align:center;color:var(--muted)">עדיין אין תלמידים. הקרינו את הקוד והתחילו! 🚀</td></tr>';
+  return '<tr class="click" data-id="'+esc(r.id)+'"><td><b>'+esc(r.name)+'</b></td><td>'+esc(pRoom(r))+'</td><td>'+(r.team==='A'?t('teamAs'):t('teamBs'))+'</td><td>'+whereL(r.station)+(stale?' <span class="pill">'+t('inactive')+'</span>':'')+'</td><td>'+(r.locks||0)+'/3</td><td>'+fmt(r.tt)+'</td><td>'+(r.mistakes||0)+'</td><td>'+esc(feelLabel(r.feel))+'</td></tr>'+
+   (openRow[r.id]?'<tr class="det"><td colspan="8"><b>'+t('dHyp')+'</b> <span class="he">'+esc(r.hyp||'—')+'</span>\n<b>'+t('dObs')+'</b> <span class="he">'+esc(r.obs||'—')+'</span>\n<b>'+t('dCon')+'</b> <span class="he">'+esc(r.con||'—')+'</span></td></tr>':'')}).join(''):'<tr><td colspan="8" style="text-align:center;color:var(--muted)">'+t('noStud')+'</td></tr>';
  $('dRows').querySelectorAll('tr.click').forEach(function(tr){tr.onclick=function(){openRow[tr.dataset.id]=!openRow[tr.dataset.id];renderDash()}})}
-function exportCSV(){var a=plist();var rows=[['שם','חדר','צוות','מנעולים','ברח/ה','זמן (שניות)','טעויות','כוכבים','תחושה','השערה','תצפית','מסקנה','התחלה']];
- a.forEach(function(r){rows.push([r.name,r.expName,r.team==='A'?'מכתב הפרופסור':'מכשיר התרגום',r.locks||0,r.win?'כן':'לא',liveTime(r),r.mistakes||0,r.stars||0,r.feel||'',r.hyp||'',r.obs||'',r.con||'',r.start?new Date(r.start).toLocaleString('he-IL'):''])});
+function exportCSV(){var a=plist();var rows=[t('csvH')];
+ a.forEach(function(r){rows.push([r.name,pRoom(r),r.team==='A'?t('teamA'):t('teamB'),r.locks||0,r.win?t('yes'):t('no'),liveTime(r),r.mistakes||0,r.stars||0,feelLabel(r.feel),r.hyp||'',r.obs||'',r.con||'',r.start?new Date(r.start).toLocaleString('he-IL'):''])});
  var csv='﻿'+rows.map(function(r){return r.map(function(c){c=String(c==null?'':c);return /[",\n]/.test(c)?'"'+c.replace(/"/g,'""')+'"':c}).join(',')}).join('\r\n');
- saveFile('מעבדת-השפה-'+T.code+'.csv',new Blob([csv],{type:'text/csv;charset=utf-8'}))}
-async function clearClass(){var b=$('dClear');if(b.dataset.c!=='1'){b.dataset.c='1';b.textContent='לחצו שוב – כל התוצאות יימחקו';return}b.dataset.c='';b.textContent='🗑️ ניקוי תוצאות';
+ saveFile(t('csvFile')+'-'+T.code+'.csv',new Blob([csv],{type:'text/csv;charset=utf-8'}))}
+async function clearClass(){var b=$('dClear');if(b.dataset.c!=='1'){b.dataset.c='1';b.textContent=t('clearClSure');return}b.dataset.c='';b.textContent=t('clearCl');
  try{await api('DELETE','classes/'+T.code+'/players');PL={};renderDash()}catch(e){}}
-var expDirty=false;
 function renderExps(){var list=EXPS.slice();Object.keys(T.custom||{}).forEach(function(k){list.push(T.custom[k])});
- $('expList').innerHTML=list.map(function(e){var on=!T.active||T.active[e.id]!==false;return '<label class="chk"><input type="checkbox" data-id="'+esc(e.id)+'"'+(on?' checked':'')+'><span class="em">'+esc(e.icon)+'</span><span><b>'+esc(e.name)+'</b> <span class="note">'+(e.custom?'· ניסוי שלי':'')+'</span></span>'+(e.custom?'<button class="sm" style="margin-inline-start:auto" data-del="'+esc(e.id)+'">🗑️ מחיקה</button>':'')+'</label>'}).join('');
- $('expList').querySelectorAll('input').forEach(function(c){c.onchange=function(){expDirty=true;api('PUT','classes/'+T.code+'/active/'+c.dataset.id,c.checked).then(function(){T.active[c.dataset.id]=c.checked;expDirty=false}).catch(function(){$('expErr').textContent='השמירה נכשלה.'})}});
- $('expList').querySelectorAll('[data-del]').forEach(function(b){b.onclick=function(ev){ev.preventDefault();if(b.dataset.c!=='1'){b.dataset.c='1';b.textContent='לחצו שוב למחיקה';return}
+ $('expList').innerHTML=list.map(function(e){var on=!T.active||T.active[e.id]!==false;return '<label class="chk"><input type="checkbox" data-id="'+esc(e.id)+'"'+(on?' checked':'')+'><span class="em">'+esc(e.icon)+'</span><span><b>'+esc(expTitle(e))+'</b> <span class="note">'+(e.custom?t('myExp'):'')+'</span></span>'+(e.custom?'<button class="sm" style="margin-inline-start:auto" data-del="'+esc(e.id)+'">'+t('del')+'</button>':'')+'</label>'}).join('');
+ $('expList').querySelectorAll('input').forEach(function(c){c.onchange=function(){expDirty=true;api('PUT','classes/'+T.code+'/active/'+c.dataset.id,c.checked).then(function(){T.active[c.dataset.id]=c.checked;expDirty=false}).catch(function(){$('expErr').textContent=t('saveFail')})}});
+ $('expList').querySelectorAll('[data-del]').forEach(function(b){b.onclick=function(ev){ev.preventDefault();if(b.dataset.c!=='1'){b.dataset.c='1';b.textContent=t('delSure');return}
   api('DELETE','classes/'+T.code+'/custom/'+b.dataset.del).then(function(){delete T.custom[b.dataset.del];renderExps()})}})}
 
 /* builder */
-(function(){var h='';for(var i=0;i<3;i++)h+='<div class="row3" style="margin-bottom:8px"><div><label class="lbl">חומר '+(i+1)+'</label><input type="text" id="bS'+i+'"></div><div><label class="lbl">בערבית</label><input type="text" id="bSa'+i+'" class="ar"></div><div><label class="lbl">הוראה פשוטה</label><input type="text" id="bSt'+i+'"></div></div>';$('bSteps').innerHTML=h;
- $('bExtra').innerHTML=[0,1].map(function(i){return '<div class="row2"><div><input type="text" id="bX'+i+'" placeholder="חומר מלכודת"></div><div><input type="text" id="bXa'+i+'" class="ar" placeholder="بالعربية"></div></div>'}).join('')})();
 var PH=[['בקבוק עם חומץ','زجاجة خلّ','מוזגים חומץ לבקבוק.'],['סודה לשתייה','بيكربونات الصوديوم','שמים סודה בתוך הבלון.'],['בלון','بالون','מלבישים את הבלון על הבקבוק.']];
-PH.forEach(function(p,i){$('bS'+i).placeholder=p[0];$('bSa'+i).placeholder=p[1];$('bSt'+i).placeholder=p[2]});
+function buildBuilderRows(){var keep={};document.querySelectorAll('#bSteps input,#bExtra input').forEach(function(i){keep[i.id]=i.value});
+ var h='';for(var i=0;i<3;i++)h+='<div class="row3" style="margin-bottom:8px"><div><label class="lbl">'+t('bMat',{n:i+1})+'</label><input type="text" id="bS'+i+'" placeholder="'+PH[i][0]+'"></div><div><label class="lbl">'+t('bMatAr')+'</label><input type="text" id="bSa'+i+'" class="ar" placeholder="'+PH[i][1]+'"></div><div><label class="lbl">'+t('bMatT')+'</label><input type="text" id="bSt'+i+'" placeholder="'+PH[i][2]+'"></div></div>';
+ $('bSteps').innerHTML=h;
+ $('bExtra').innerHTML=[0,1].map(function(i){return '<div class="row2"><div><input type="text" id="bX'+i+'" placeholder="'+t('bTrapP')+' ('+(i?'שמן':'מלח')+')"></div><div><input type="text" id="bXa'+i+'" class="ar" placeholder="'+(i?'زيت':'ملح')+'"></div></div>'}).join('');
+ Object.keys(keep).forEach(function(k){if($(k))$(k).value=keep[k]})}
 function newExp(){S.preview=null;show('sBuilder')}
 function buildExp(){var v=function(id){return $(id).value.trim()};var er=$('bErr');er.textContent='';
  var steps=[0,1,2].map(function(i){return {he:v('bS'+i),ar:v('bSa'+i),t:v('bSt'+i)}});
- if(!v('bName')||!v('bQ')||steps.some(function(s){return !s.he})||!v('bOk')){er.textContent='מלאו לפחות: שם הניסוי, שאלת ההשערה, 3 חומרים ותצפית נכונה.';return null}
+ if(!v('bName')||!v('bQ')||steps.some(function(s){return !s.he})||!v('bOk')){er.textContent=t('bNeed');return null}
  var opts=[v('bO1'),v('bO2'),v('bO3')].filter(Boolean);if(opts.length<2)opts=['כן','לא','לא בטוח/ה'];
- var fx=v('bFx'),c1=$('bC1').value,c2=$('bC2').value,last=fx==='foam'?{erupt:1,foamColor:c2}:fx==='swirl'?{swirl:1}:fx==='sparkle'?{sparkle:1,c:c2}:{c:c2,bub:1};
- var stepObjs=steps.map(function(s,i){var ic=['🧪','🥄','✨'][i];return {he:s.he,ar:s.ar||'',ic:ic,t:s.t||('מוסיפים '+s.he+'.'),w:s.ar?s.he+' = '+s.ar:s.he,fx:i===0?{h:50,c:c1}:i===1?(fx==='swirl'?{dots:1}:{}):last}});
+ var fx=$('bFx').value,c1=$('bC1').value,c2=$('bC2').value,last=fx==='foam'?{erupt:1,foamColor:c2}:fx==='swirl'?{swirl:1}:fx==='sparkle'?{sparkle:1,c:c2}:{c:c2,bub:1};
+ var stepObjs=steps.map(function(s,i){return {he:s.he,ar:s.ar||'',ic:['🧪','🥄','✨'][i],t:s.t||('מוסיפים '+s.he+'.'),w:s.ar?s.he+' = '+s.ar:s.he,fx:i===0?{h:50,c:c1}:i===1?(fx==='swirl'?{dots:1}:{}):last}});
  var extra=[0,1].map(function(i){return {he:v('bX'+i)||(i?'שמן':'מלח'),ar:v('bXa'+i)||(i?'زيت':'ملح'),ic:i?'🫒':'🧂'}});
  var auto1='בטרם ביצוע הניסוי יש לנסח השערה מנומקת בנוגע לשאלה: "'+v('bQ')+'", תוך התייחסות לשינויים הצפויים במערכת ולגורמים העשויים להשפיע עליהם.';
  var auto2='יש לבצע את ההליך הבא ברצף ובהקפדה: '+steps.map(function(s,i){return (i+1)+') '+(s.t||('הוספת '+s.he))}).join(' ')+' במהלך ההליך יש לתעד כל שינוי הנצפה במערכת ולהימנע מהוספת חומרים שאינם נדרשים.';
  var bank=v('bBank')?v('bBank').split(/[,،]/).map(function(x){return x.trim()}).filter(Boolean):steps.map(function(s){return s.he}).concat(['נוצר','השתנה','כשמוסיפים']);
- return {id:'c_'+Date.now().toString(36),custom:true,icon:$('bIcon').value,name:v('bName'),ar:v('bAr'),story:v('bStory'),hypQ:v('bQ'),hypAr:v('bQar'),hypOpts:opts,
-  words1:steps.filter(function(s){return s.ar}).map(function(s){return [s.he,s.ar]}),a1:v('bA1')||auto1,steps:stepObjs,extra:extra,a2:v('bA2')||auto2,done2:'✨ הניסוי הצליח!',
-  obsQ:'מה ראיתם?',obsOk:v('bOk'),obsNo:[v('bNo1')||'אין שינוי',v('bNo2')||'משהו אחר'],obsFb:'נכון!',a3:v('bA3')||A3STD,bank:bank,sci:v('bSci')||''}}
-async function saveExp(){var e=buildExp();if(!e)return;if(!T){$('bErr').textContent='צריך להיכנס ללוח של כיתה כדי לשמור.';return}
- try{await api('PUT','classes/'+T.code+'/custom/'+e.id,e);await api('PUT','classes/'+T.code+'/active/'+e.id,true);T.custom=T.custom||{};T.custom[e.id]=e;T.active[e.id]=true;
-  ['bName','bAr','bStory','bQ','bQar','bO1','bO2','bO3','bA1','bA2','bA3','bOk','bNo1','bNo2','bBank','bSci','bS0','bS1','bS2','bSa0','bSa1','bSa2','bSt0','bSt1','bSt2','bX0','bX1','bXa0','bXa1'].forEach(function(i){$(i).value=''});
-  show('sDash');dTab('exps')}catch(err){$('bErr').textContent='השמירה נכשלה. בדקו את החיבור.'}}
-function previewExp(){var e=buildExp();if(!e)return;S={name:'בדיקה',preview:e,exp:e};pickRoom(e.id)}
+ return {id:'c_'+Date.now().toString(36),custom:true,icon:$('bIcon').value,name:v('bName'),ar:v('bAr'),story:v('bStory'),storyAr:v('bStoryAr'),hypQ:v('bQ'),hypAr:v('bQar'),hypOpts:opts,
+  words1:steps.filter(function(s){return s.ar}).map(function(s){return [s.he,s.ar]}),a1:v('bA1')||auto1,steps:stepObjs,extra:extra,a2:v('bA2')||auto2,done2:'✨ הניסוי הצליח!',done2Ar:'✨ نجحت التجربة!',
+  obsQ:'מה ראיתם?',obsOk:v('bOk'),obsNo:[v('bNo1')||'אין שינוי',v('bNo2')||'משהו אחר'],obsFb:'נכון!',obsFbAr:'صحيح!',a3:v('bA3')||A3STD,bank:bank,sci:v('bSci')||'',sciAr:v('bSciAr')||''}}
+async function saveExp(){var e=buildExp();if(!e)return;if(!T){$('bErr').textContent=t('bNeedCl');return}
+ try{await api('PUT','classes/'+T.code+'/custom/'+e.id,e);await api('PUT','classes/'+T.code+'/active/'+e.id,true);T.custom[e.id]=e;T.active[e.id]=true;
+  document.querySelectorAll('#sBuilder input[type=text],#sBuilder textarea').forEach(function(i){i.value=''});show('sDash');dTab('exps')}catch(err){$('bErr').textContent=t('bFail')}}
+function previewExp(){var e=buildExp();if(!e)return;S={name:t('tester'),preview:e,exp:e};pickRoom(e.id)}
+
+applyLang();
+
 </script>
 </body>
 </html>
